@@ -48,6 +48,7 @@ public class Person {
         int part2 = Integer.parseInt(phoneNum.substring(3, 7));
         int part3 = Integer.parseInt(phoneNum.substring(7, 10));
         int part4 = Integer.parseInt(phoneNum.substring(10, 11));
+        
         if ((part1 >= 130 && part1 <= 187) && (part2 >= 0 && part2 <= 9999) && (part3 >= 31 && part3 <= 71)
                 && (part4 == 0 || part4 == 1)) {
             return true;

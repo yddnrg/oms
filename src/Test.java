@@ -87,7 +87,7 @@ public class Test {
                     if (command[1].equals("-id")) {
                         menu.searchDishByID(command[2]);
                     }else if(command[1].equals("-key")){
-                        
+                        menu.searchDishByKey(command[2]);
                     }
                 }
                 break;

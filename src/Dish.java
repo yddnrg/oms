@@ -1,6 +1,6 @@
 import java.util.regex.Pattern;
 
-public class Dish {
+public class Dish{
     private String name;
     private String DID;
     private double price;
@@ -19,7 +19,7 @@ public class Dish {
 
     public static Dish newDish(String DID, String name, String price, String tot) {
         if (checkID(DID) && checkPrice(price) && checkTot(tot)) {
-            return new Dish(name, DID, price, tot);
+            return new Dish(DID, name, price, tot);
         } else {
             return null;
         }

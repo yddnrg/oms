@@ -1,4 +1,8 @@
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Vector;
 
 public class Menu {
@@ -9,13 +13,17 @@ public class Menu {
 
     }
 
-    public Dish getDishById(String did) {
-        return null;
+    private boolean containKey(String str, String key) {
+        StringBuffer tmp = new StringBuffer();
+        for (int i = 0; i + key.length() <= str.length(); i++) {
+            tmp.append(str.substring(i, i + key.length()));
+            if (tmp.toString().compareToIgnoreCase(key) == 0) {
+                return true;
+            }
 
-    }
-
-    public Vector<Dish> getDIshByKeyWord(String keyword) {
-        return null;
+            tmp.delete(0, tmp.length() - 1);
+        }
+        return false;
 
     }
 
@@ -38,19 +46,56 @@ public class Menu {
 
     }
 
-    public void searchDishByID(String ID) {
-        if(!Dish.checkID(ID)){
+    public Dish searchDishByID(String ID) {
+        if (!Dish.checkID(ID)) {
             System.out.println("Did input illegal");
-        }else if(!menu.containsKey(ID)){
+            return null;
+        } else if (!menu.containsKey(ID)) {
+            System.out.println("Dish does not exist");
+            return null;
+        } else {
+            System.out.println(menu.get(ID).toString());
+            return menu.get(ID);
+        }
+
+    }
+
+    public List<Dish> searchDishByKey(String key) {
+        List<Dish> id = new ArrayList<Dish>();
+        for (String string : menu.keySet()) {
+            if(containKey(menu.get(string).getName(), key)){
+                id.add(menu.get(key));
+            }
+        }
+        if(id.isEmpty()){
             System.out.println("Dish does not exist");
         }else{
-            System.out.println(menu.get(ID).toString());
+            Comparator cmp=new MyComparator();
+            Collections.sort(id,cmp);
+            for (Dish dish : id) {
+                System.out.println(dish.toString());
+            }
         }
-        
+        return id;
     }
 
     public void printAll() {
 
     }
 
+}
+
+class MyComparator implements Comparator<Dish> {
+    @Override
+    public int compare(Dish str1, Dish str2) {
+        if (str1.getName().charAt(0) == 'H' && (str2.getName().charAt(0) == 'C' || str2.getName().charAt(0) == 'O')) {
+            return -1;
+        } else if (str1.getName().charAt(0) == 'C' && str2.getName().charAt(0) == 'O') {
+            return -1;
+        } else if (str1.getName().charAt(0) == str2.getName().charAt(0)) {
+            return str1.getName().compareTo(str2.getName());
+        } else {
+            return 1;
+        }
+    }
 }

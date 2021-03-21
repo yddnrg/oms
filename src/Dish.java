@@ -17,7 +17,7 @@ public class Dish {
         this.tot = Integer.parseInt(tot);
     }
 
-    public static Dish addDish(String DID, String name, String price, String tot) {
+    public static Dish newDish(String DID, String name, String price, String tot) {
         if (checkID(DID) && checkPrice(price) && checkTot(tot)) {
             return new Dish(name, DID, price, tot);
         } else {
@@ -70,7 +70,7 @@ public class Dish {
     // }
     public static boolean checkPrice(String price) {
 
-        String regex = "^\\d+(\\.\\d)?";
+        String regex = "^\\d+(\\.\\d+)?";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(price).matches();
 
@@ -85,6 +85,6 @@ public class Dish {
     }
 
     public String toString() {
-        return String.format("DID:%s,DISH:%s,PRICE:%lf,TOTAL:%d", this.DID, this.name, this.price, this.tot);
+        return String.format("DID:%s,DISH:%s,PRICE:%f,TOTAL:%d", this.DID, this.name, this.price, this.tot);
     }
 }

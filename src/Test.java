@@ -84,7 +84,11 @@ public class Test {
 
             case FINDDISH:
                 if (checkCommand(command, 1)) {
-
+                    if (command[1].equals("-id")) {
+                        menu.searchDishByID(command[2]);
+                    }else if(command[1].equals("-key")){
+                        
+                    }
                 }
                 break;
 

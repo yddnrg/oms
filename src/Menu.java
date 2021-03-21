@@ -3,7 +3,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Vector;
 
 public class Menu {
 
@@ -63,15 +62,15 @@ public class Menu {
     public List<Dish> searchDishByKey(String key) {
         List<Dish> id = new ArrayList<Dish>();
         for (String string : menu.keySet()) {
-            if(containKey(menu.get(string).getName(), key)){
-                id.add(menu.get(key));
+            if (containKey(menu.get(string).getName(), key)) {
+                id.add(menu.get(string));
             }
         }
-        if(id.isEmpty()){
+        if (id.isEmpty()) {
             System.out.println("Dish does not exist");
-        }else{
-            Comparator cmp=new MyComparator();
-            Collections.sort(id,cmp);
+        } else {
+            Comparator cmp = new MyComparator();
+            Collections.sort(id, cmp);
             for (Dish dish : id) {
                 System.out.println(dish.toString());
             }
@@ -88,12 +87,12 @@ public class Menu {
 class MyComparator implements Comparator<Dish> {
     @Override
     public int compare(Dish str1, Dish str2) {
-        if (str1.getName().charAt(0) == 'H' && (str2.getName().charAt(0) == 'C' || str2.getName().charAt(0) == 'O')) {
+        if (str1.getDID().charAt(0) == 'H' && (str2.getDID().charAt(0) == 'C' || str2.getDID().charAt(0) == 'O')) {
             return -1;
-        } else if (str1.getName().charAt(0) == 'C' && str2.getName().charAt(0) == 'O') {
+        } else if (str1.getDID().charAt(0) == 'C' && str2.getDID().charAt(0) == 'O') {
             return -1;
-        } else if (str1.getName().charAt(0) == str2.getName().charAt(0)) {
-            return str1.getName().compareTo(str2.getName());
+        } else if (str1.getDID().charAt(0) == str2.getDID().charAt(0)) {
+            return (str1.getDID().compareTo(str2.getDID()) > 0 ? 1 : -1);
         } else {
             return 1;
         }

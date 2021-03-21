@@ -72,7 +72,7 @@ public class Test {
 
             case ADDDISH:
                 if (checkCommand(command)) {
-
+                    menu.addDish(command[1], command[2], command[3], command[4]);
                 }
                 break;
 

@@ -10,18 +10,17 @@ public class Dish {
 
     }
 
-    Dish(String name, String DID, String price, String tot) {
+    Dish(String DID, String name, String price, String tot) {
         this.DID = DID;
         this.name = name;
         this.price = Double.parseDouble(price);
         this.tot = Integer.parseInt(tot);
     }
 
-    public Dish addDish(String name,String DID,String price,String tot){
-        if(checkID(DID)&&checkPrice(price)&&checkTot(tot)){
-            return new Dish(name,DID,price,tot);
-        }
-        else{
+    public static Dish addDish(String DID, String name, String price, String tot) {
+        if (checkID(DID) && checkPrice(price) && checkTot(tot)) {
+            return new Dish(name, DID, price, tot);
+        } else {
             return null;
         }
     }

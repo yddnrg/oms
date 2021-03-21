@@ -6,6 +6,26 @@ public class Dish {
     private double price;
     private int tot;
 
+    Dish() {
+
+    }
+
+    Dish(String name, String DID, String price, String tot) {
+        this.DID = DID;
+        this.name = name;
+        this.price = Double.parseDouble(price);
+        this.tot = Integer.parseInt(tot);
+    }
+
+    public Dish addDish(String name,String DID,String price,String tot){
+        if(checkID(DID)&&checkPrice(price)&&checkTot(tot)){
+            return new Dish(name,DID,price,tot);
+        }
+        else{
+            return null;
+        }
+    }
+
     public void setDID(String dID) {
         DID = dID;
     }
@@ -39,23 +59,32 @@ public class Dish {
     }
 
     public static boolean checkID(String id) {
-        String regex="[HCO]\\d{6}";
-        Pattern pattern=Pattern.compile(regex);
+        String regex = "[HCO]\\d{6}";
+        Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(id).matches();
     }
 
-    public static boolean checkDishName(String name) {
-        return false;
-        
-    }
+    // public static boolean checkDishName(String name) {
+
+    // return false;
+
+    // }
     public static boolean checkPrice(String price) {
-        return false;
-        
+
+        String regex = "^\\d+(\\.\\d)?";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(price).matches();
+
     }
+
     public static boolean checkTot(String tot) {
-        return false;
-        
+
+        String regex = "^\\d+";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(tot).matches();
+
     }
+
     public String toString() {
         return String.format("DID:%s,DISH:%s,PRICE:%lf,TOTAL:%d", this.DID, this.name, this.price, this.tot);
     }

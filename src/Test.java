@@ -44,7 +44,7 @@ public class Test
                 case MyUtil.ADD_DISH:
                     if (MyUtil.checkCommand(command))
                     {
-                        if (Dish.checkID(command[1])&&MyUtil.checkDouble(command[3]) && MyUtil.checkInt(command[4]))
+                        if (Dish.checkID(command[1]) && MyUtil.checkDouble(command[3]) && MyUtil.checkInt(command[4]))
                         {
                             menu.addDish(command[1], command[2], command[3], command[4]);
                         }

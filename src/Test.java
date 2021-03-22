@@ -96,7 +96,7 @@ public class Test
                 case CHANGEDISH:
                     if (checkCommand(command, 2))
                     {
-
+                        
                     }
                     break;
 

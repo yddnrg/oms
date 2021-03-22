@@ -80,28 +80,28 @@ public class Menu
 
     public List<Dish> searchDishByKey(String key)
     {
-        List<Dish> id = new ArrayList<Dish>();
-        for (String string : menu.keySet())
+        List<Dish> Finded = new ArrayList<Dish>();
+        for (String DishID : menu.keySet())
         {
-            if (containKey(menu.get(string).getName(), key))
+            if (containKey(menu.get(DishID).getName(), key))
             {
-                id.add(menu.get(string));
+                Finded.add(menu.get(DishID));
             }
         }
-        if (id.isEmpty())
+        if (Finded.isEmpty())
         {
             System.out.println("Dish does not exist");
         }
         else
         {
             Comparator cmp = new MyComparator();
-            Collections.sort(id, cmp);
-            for (Dish dish : id)
+            Collections.sort(Finded, cmp);
+            for (Dish dish : Finded)
             {
                 System.out.println(dish.toString());
             }
         }
-        return id;
+        return Finded;
     }
 
     public void printAll()
@@ -114,19 +114,19 @@ public class Menu
 class MyComparator implements Comparator<Dish>
 {
     @Override
-    public int compare(Dish str1, Dish str2)
+    public int compare(Dish dish1, Dish dish2)
     {
-        if (str1.getDID().charAt(0) == 'H' && (str2.getDID().charAt(0) == 'C' || str2.getDID().charAt(0) == 'O'))
+        if (dish1.getDID().charAt(0) == 'H' && (dish2.getDID().charAt(0) == 'C' || dish2.getDID().charAt(0) == 'O'))
         {
             return -1;
         }
-        else if (str1.getDID().charAt(0) == 'C' && str2.getDID().charAt(0) == 'O')
+        else if (dish1.getDID().charAt(0) == 'C' && dish2.getDID().charAt(0) == 'O')
         {
             return -1;
         }
-        else if (str1.getDID().charAt(0) == str2.getDID().charAt(0))
+        else if (dish1.getDID().charAt(0) == dish2.getDID().charAt(0))
         {
-            return str1.getDID().compareTo(str2.getDID()) > 0 ? 1 : -1;
+            return dish1.getDID().compareTo(dish2.getDID()) > 0 ? 1 : -1;
         }
         else
         {

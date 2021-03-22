@@ -16,9 +16,7 @@ public class MyUtil
     public final static String BY_KEY = "-key";
 
     // 检查选项个数以及选项格式
-    public static HashMap<String, Integer> command_len = new HashMap<String, Integer>();
-    public static HashMap<String, String[]> command_option = new HashMap<String, String[]>();
-
+    public static HashMap<String, Integer[]> command_len = new HashMap<String, Integer[]>();
     // 输出
     public final static String PERSON_ERROR_COUNT = "Arguments illegal";
     public final static String ERROR_COUNT = "Params' count illegal";
@@ -31,33 +29,15 @@ public class MyUtil
 
     public static boolean checkCommand(String[] command)
     {
-        if (command.length != command_len.get(command[0]))
+        for (Integer len : command_len.get(command[0]))
         {
-            System.out.println(ERROR_COUNT);
-            return false;
-        }
-        return true;
-    }
-
-    public static boolean checkCommand(String[] command, int option)
-    {
-        if (command.length != command_len.get(command[0]))
-        {
-            System.out.println(ERROR_COUNT);
-            return false;
-        }
-        else
-        {
-            for (String string : command_option.get(command[0]))
+            if (command.length == len)
             {
-                if (command[option].equals(string))
-                {
-                    return true;
-                }
+                return true;
             }
-            System.out.println(ERROR_FORM);
-            return false;
         }
+        System.out.println(ERROR_COUNT);
+        return false;
     }
 
     public static boolean checkInt(String str)

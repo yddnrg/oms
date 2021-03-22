@@ -11,13 +11,10 @@ public class Test
         boolean over = false;
         String op;// 储存单行
 
-        MyUtil.command_len.put("nd", 5);
-        MyUtil.command_len.put("udd", 4);
-        MyUtil.command_len.put("gd", 3);
-        MyUtil.command_len.put("pm", 1);
-
-        MyUtil.command_option.put("gd", new String[]{"-id", "-key"});
-        MyUtil.command_option.put("udd", new String[]{"-n", "-t", "-p"});
+        MyUtil.command_len.put("nd", new Integer[]{5});
+        MyUtil.command_len.put("udd", new Integer[]{4});
+        MyUtil.command_len.put("gd", new Integer[]{3});
+        MyUtil.command_len.put("pm", new Integer[]{1});
 
         while (!over)
         {
@@ -57,7 +54,7 @@ public class Test
                     break;
 
                 case MyUtil.CHANGE_DISH:
-                    if (MyUtil.checkCommand(command, 2))
+                    if (MyUtil.checkCommand(command))
                     {
                         if (Dish.checkID(command[1]) && ((command[2].equals("-n")) || (command[2].equals("-t") && MyUtil.checkInt(command[3])) || (command[2].equals("-p") && MyUtil.checkDouble(command[3]))))
                         {
@@ -72,7 +69,7 @@ public class Test
                     break;
 
                 case MyUtil.FIND_DISH:
-                    if (MyUtil.checkCommand(command, 1))
+                    if (MyUtil.checkCommand(command))
                     {
                         if (command[1].equals(MyUtil.BY_ID))
                         {
@@ -81,6 +78,10 @@ public class Test
                         else if (command[1].equals(MyUtil.BY_KEY))
                         {
                             menu.searchDishByKey(command[2]);
+                        }
+                        else
+                        {
+                            System.out.println(MyUtil.ERROR_FORM);
                         }
                     }
                     break;

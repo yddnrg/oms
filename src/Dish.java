@@ -79,11 +79,8 @@ public class Dish
         return pattern.matcher(id).matches();
     }
 
-    // public static boolean checkDishName(String name) {
+    // public static boolean checkDishName(String name)
 
-    // return false;
-
-    // }
     public static boolean checkPrice(String price)
     {
 
@@ -104,6 +101,6 @@ public class Dish
 
     public String toString()
     {
-        return String.format("DID:%s,DISH:%s,PRICE:%f,TOTAL:%d", this.DID, this.name, this.price, this.tot);
+        return String.format("DID:%s,DISH:%s,PRICE:%.1f,TOTAL:%d", this.DID, this.name, this.price, this.tot);
     }
 }

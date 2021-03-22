@@ -1,5 +1,6 @@
 import java.util.HashMap;
 import java.util.Scanner;
+import java.util.regex.Pattern;
 
 public class Test
 {
@@ -49,6 +50,20 @@ public class Test
         }
     }
 
+    public static boolean checkInt(String str)
+    {
+        String regex = "^(-)?\\d+";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(str).matches();
+    }
+
+    public static boolean checkDouble(String str)
+    {
+        String regex = "^(-?\\d+)(\\.\\d+)?";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(str).matches();
+    }
+
     public static void main(String[] args) throws InterruptedException
     {
         Scanner in = new Scanner(System.in);
@@ -89,14 +104,30 @@ public class Test
                 case ADDDISH:
                     if (checkCommand(command))
                     {
-                        menu.addDish(command[1], command[2], command[3], command[4]);
+                        if (checkDouble(command[3]) && checkInt(command[4]))
+                        {
+                            menu.addDish(command[1], command[2], command[3], command[4]);
+                        }
+                        else
+                        {
+                            System.out.println(ERROEFORM);
+                        }
+
                     }
                     break;
 
                 case CHANGEDISH:
                     if (checkCommand(command, 2))
                     {
-                        
+                        if ((command[2].equals("-n")) || (command[2].equals("-t") && checkInt(command[3])) || (command[2].equals("-p") && checkDouble(command[3])))
+                        {
+                            menu.changeDish(command[2], command[1], command[3]);
+                        }
+                        else
+                        {
+                            System.out.println(ERROEFORM);
+                        }
+
                     }
                     break;
 
@@ -117,7 +148,7 @@ public class Test
                 case PRINTMENU:
                     if (checkCommand(command))
                     {
-
+                        menu.printAll();
                     }
                     break;
 

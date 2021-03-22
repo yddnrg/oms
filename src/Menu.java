@@ -25,7 +25,7 @@ public class Menu
                 return true;
             }
 
-            tmp.delete(0, tmp.length() - 1);
+            tmp.setLength(0);
         }
         return false;
 
@@ -53,9 +53,43 @@ public class Menu
 
     }
 
-    public void changeDish(String option, String str)
+    public void changeDish(String option, String id, String str)
     {
-
+        Dish dish = this.searchDishByID(id);
+        if (dish != null)
+        {
+            switch (option)
+            {
+                case "-n":
+                    dish.setName(str);
+                    System.out.println("Update dish's total success");
+                    break;
+                case "-t":
+                    if (!Dish.checkPrice(str))
+                    {
+                        System.out.println("Change dish illegal");
+                    }
+                    else
+                    {
+                        dish.setPrice(Double.parseDouble(str));
+                        System.out.println("Update dish's total success");
+                    }
+                    break;
+                case "-p":
+                    if (!Dish.checkTot(str))
+                    {
+                        System.out.println("Change dish illegal");
+                    }
+                    else
+                    {
+                        dish.setPrice(Integer.parseInt(str));
+                        System.out.println("Update dish's total success");
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
     }
 
     public Dish searchDishByID(String ID)
@@ -80,33 +114,50 @@ public class Menu
 
     public List<Dish> searchDishByKey(String key)
     {
-        List<Dish> Finded = new ArrayList<Dish>();
+        List<Dish> finded = new ArrayList<Dish>();
         for (String DishID : menu.keySet())
         {
             if (containKey(menu.get(DishID).getName(), key))
             {
-                Finded.add(menu.get(DishID));
+                finded.add(menu.get(DishID));
             }
         }
-        if (Finded.isEmpty())
+        if (finded.isEmpty())
         {
             System.out.println("Dish does not exist");
         }
         else
         {
             Comparator cmp = new MyComparator();
-            Collections.sort(Finded, cmp);
-            for (Dish dish : Finded)
+            Collections.sort(finded, cmp);
+            for (int i = 0; i < finded.size(); i++)
             {
-                System.out.println(dish.toString());
+                System.out.println((i + 1) + ". " + finded.get(i).toString());
             }
         }
-        return Finded;
+        return finded;
     }
 
     public void printAll()
     {
-
+        List<Dish> all = new ArrayList<Dish>();
+        for (String DishID : menu.keySet())
+        {
+            all.add(menu.get(DishID));
+        }
+        if (all.isEmpty())
+        {
+            System.out.println("Empty Menu");
+        }
+        else
+        {
+            Comparator cmp = new MyComparator();
+            Collections.sort(all, cmp);
+            for (int i = 0; i < all.size(); i++)
+            {
+                System.out.println((i + 1) + ". " + all.get(i).toString());
+            }
+        }
     }
 
 }

@@ -1,0 +1,15 @@
+pm
+nd H000000 FanQieChaoDan 5.0 30
+pm
+nd H000000 MaoXueWang 15.0 10
+nd O000000 Cola 5.0 200
+nd C000000 IceCream 4.0 100
+pm
+gd -id H000001
+gd -id H000000
+gd -key c
+udd H000000 -n XiHongShiChaoJiDan
+pm
+dish
+quit
+QUIT

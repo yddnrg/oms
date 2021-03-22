@@ -1,63 +1,79 @@
 import java.util.regex.Pattern;
 
-public class Dish{
+public class Dish
+{
     private String name;
     private String DID;
     private double price;
     private int tot;
 
-    Dish() {
+    Dish()
+    {
 
     }
 
-    Dish(String DID, String name, String price, String tot) {
+    Dish(String DID, String name, String price, String tot)
+    {
         this.DID = DID;
         this.name = name;
         this.price = Double.parseDouble(price);
         this.tot = Integer.parseInt(tot);
     }
 
-    public static Dish newDish(String DID, String name, String price, String tot) {
-        if (checkID(DID) && checkPrice(price) && checkTot(tot)) {
+    public static Dish newDish(String DID, String name, String price, String tot)
+    {
+        if (checkID(DID) && checkPrice(price) && checkTot(tot))
+        {
             return new Dish(DID, name, price, tot);
-        } else {
+        }
+        else
+        {
             return null;
         }
     }
 
-    public void setDID(String dID) {
+    public void setDID(String dID)
+    {
         DID = dID;
     }
 
-    public void setName(String name) {
+    public void setName(String name)
+    {
         this.name = name;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(double price)
+    {
         this.price = price;
     }
 
-    public void setTot(int tot) {
+    public void setTot(int tot)
+    {
         this.tot = tot;
     }
 
-    public String getDID() {
+    public String getDID()
+    {
         return DID;
     }
 
-    public String getName() {
+    public String getName()
+    {
         return name;
     }
 
-    public double getPrice() {
+    public double getPrice()
+    {
         return price;
     }
 
-    public int getTot() {
+    public int getTot()
+    {
         return tot;
     }
 
-    public static boolean checkID(String id) {
+    public static boolean checkID(String id)
+    {
         String regex = "[HCO]\\d{6}";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(id).matches();
@@ -68,7 +84,8 @@ public class Dish{
     // return false;
 
     // }
-    public static boolean checkPrice(String price) {
+    public static boolean checkPrice(String price)
+    {
 
         String regex = "^\\d+(\\.\\d+)?";
         Pattern pattern = Pattern.compile(regex);
@@ -76,7 +93,8 @@ public class Dish{
 
     }
 
-    public static boolean checkTot(String tot) {
+    public static boolean checkTot(String tot)
+    {
 
         String regex = "^\\d+";
         Pattern pattern = Pattern.compile(regex);
@@ -84,7 +102,8 @@ public class Dish{
 
     }
 
-    public String toString() {
+    public String toString()
+    {
         return String.format("DID:%s,DISH:%s,PRICE:%f,TOTAL:%d", this.DID, this.name, this.price, this.tot);
     }
 }

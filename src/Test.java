@@ -1,7 +1,8 @@
 import java.util.HashMap;
 import java.util.Scanner;
 
-public class Test {
+public class Test
+{
     // 指令
     private final static String QUIT = "QUIT";
     private final static String ADDPERSON = "np";
@@ -17,21 +18,29 @@ public class Test {
     private final static String ERRORCOUNT = "Params' count illegal";
     private final static String ERROEFORM = "Input illegal";
 
-    private static boolean checkCommand(String[] command) {
-        if (command.length != CommandLen.get(command[0])) {
+    private static boolean checkCommand(String[] command)
+    {
+        if (command.length != CommandLen.get(command[0]))
+        {
             System.out.println(ERRORCOUNT);
             return false;
         }
         return true;
     }
 
-    private static boolean checkCommand(String[] command, int option) {
-        if (command.length != CommandLen.get(command[0])) {
+    private static boolean checkCommand(String[] command, int option)
+    {
+        if (command.length != CommandLen.get(command[0]))
+        {
             System.out.println(ERRORCOUNT);
             return false;
-        } else {
-            for (String string : CommandOption.get(command[0])) {
-                if (command[option].equals(string)) {
+        }
+        else
+        {
+            for (String string : CommandOption.get(command[0]))
+            {
+                if (command[option].equals(string))
+                {
                     return true;
                 }
             }
@@ -40,7 +49,8 @@ public class Test {
         }
     }
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) throws InterruptedException
+    {
         Scanner in = new Scanner(System.in);
         Menu menu = new Menu();
         boolean over = false;
@@ -51,61 +61,74 @@ public class Test {
         CommandLen.put("gd", 3);
         CommandLen.put("pm", 1);
 
-        CommandOption.put("gd", new String[] { "-id", "-key" });
-        CommandOption.put("udd", new String[] { "-n", "-t", "-p" });
+        CommandOption.put("gd", new String[]{"-id", "-key"});
+        CommandOption.put("udd", new String[]{"-n", "-t", "-p"});
 
-        while (!over) {
+        while (!over)
+        {
             op = in.nextLine();
             String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
 
-            switch (command[0]) {
-            case ADDPERSON:
-                if (command.length != 4) {// 检查参数个数
-                    System.out.println("Arguments illegal");
-                } else {
-                    Person tmp_person = Person.addPerson(command[1], command[2], command[3]);// 如果不合法会在Person类里报错
-                    if (tmp_person != null) {// 如果合法
-                        System.out.println(tmp_person.toString());
+            switch (command[0])
+            {
+                case ADDPERSON:
+                    if (command.length != 4)
+                    {// 检查参数个数
+                        System.out.println("Arguments illegal");
                     }
-                }
-                break;
-
-            case ADDDISH:
-                if (checkCommand(command)) {
-                    menu.addDish(command[1], command[2], command[3], command[4]);
-                }
-                break;
-
-            case CHANGEDISH:
-                if (checkCommand(command, 2)) {
-
-                }
-                break;
-
-            case FINDDISH:
-                if (checkCommand(command, 1)) {
-                    if (command[1].equals("-id")) {
-                        menu.searchDishByID(command[2]);
-                    }else if(command[1].equals("-key")){
-                        menu.searchDishByKey(command[2]);
+                    else
+                    {
+                        Person tmp_person = Person.addPerson(command[1], command[2], command[3]);// 如果不合法会在Person类里报错
+                        if (tmp_person != null)
+                        {// 如果合法
+                            System.out.println(tmp_person.toString());
+                        }
                     }
-                }
-                break;
+                    break;
 
-            case PRINTMENU:
-                if (checkCommand(command)) {
+                case ADDDISH:
+                    if (checkCommand(command))
+                    {
+                        menu.addDish(command[1], command[2], command[3], command[4]);
+                    }
+                    break;
 
-                }
-                break;
+                case CHANGEDISH:
+                    if (checkCommand(command, 2))
+                    {
 
-            case QUIT:
-                System.out.println("----- Good Bye! -----");
-                over = true;
-                break;
+                    }
+                    break;
 
-            default:
-                System.out.println("Command not exists");
-                break;
+                case FINDDISH:
+                    if (checkCommand(command, 1))
+                    {
+                        if (command[1].equals("-id"))
+                        {
+                            menu.searchDishByID(command[2]);
+                        }
+                        else if (command[1].equals("-key"))
+                        {
+                            menu.searchDishByKey(command[2]);
+                        }
+                    }
+                    break;
+
+                case PRINTMENU:
+                    if (checkCommand(command))
+                    {
+
+                    }
+                    break;
+
+                case QUIT:
+                    System.out.println("----- Good Bye! -----");
+                    over = true;
+                    break;
+
+                default:
+                    System.out.println("Command not exists");
+                    break;
             }
         }
         System.exit(0);

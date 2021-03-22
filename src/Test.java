@@ -4,80 +4,20 @@ import java.util.regex.Pattern;
 
 public class Test
 {
-    // 指令
-    private final static String QUIT = "QUIT";
-    private final static String ADDPERSON = "np";
-    private final static String ADDDISH = "nd";
-    private final static String CHANGEDISH = "udd";
-    private final static String FINDDISH = "gd";
-    private final static String PRINTMENU = "pm";
-    // 输出
-    private static HashMap<String, Integer> CommandLen = new HashMap<String, Integer>();
-    private static HashMap<String, String[]> CommandOption = new HashMap<String, String[]>();
-
-    // 输出
-    private final static String ERRORCOUNT = "Params' count illegal";
-    private final static String ERROEFORM = "Input illegal";
-
-    private static boolean checkCommand(String[] command)
-    {
-        if (command.length != CommandLen.get(command[0]))
-        {
-            System.out.println(ERRORCOUNT);
-            return false;
-        }
-        return true;
-    }
-
-    private static boolean checkCommand(String[] command, int option)
-    {
-        if (command.length != CommandLen.get(command[0]))
-        {
-            System.out.println(ERRORCOUNT);
-            return false;
-        }
-        else
-        {
-            for (String string : CommandOption.get(command[0]))
-            {
-                if (command[option].equals(string))
-                {
-                    return true;
-                }
-            }
-            System.out.println(ERROEFORM);
-            return false;
-        }
-    }
-
-    public static boolean checkInt(String str)
-    {
-        String regex = "^(-)?\\d+";
-        Pattern pattern = Pattern.compile(regex);
-        return pattern.matcher(str).matches();
-    }
-
-    public static boolean checkDouble(String str)
-    {
-        String regex = "^(-?\\d+)(\\.\\d+)?";
-        Pattern pattern = Pattern.compile(regex);
-        return pattern.matcher(str).matches();
-    }
-
-    public static void main(String[] args) throws InterruptedException
+    public static void main(String[] args)
     {
         Scanner in = new Scanner(System.in);
         Menu menu = new Menu();
         boolean over = false;
         String op;// 储存单行
 
-        CommandLen.put("nd", 5);
-        CommandLen.put("udd", 4);
-        CommandLen.put("gd", 3);
-        CommandLen.put("pm", 1);
+        MyUtil.command_len.put("nd", 5);
+        MyUtil.command_len.put("udd", 4);
+        MyUtil.command_len.put("gd", 3);
+        MyUtil.command_len.put("pm", 1);
 
-        CommandOption.put("gd", new String[]{"-id", "-key"});
-        CommandOption.put("udd", new String[]{"-n", "-t", "-p"});
+        MyUtil.command_option.put("gd", new String[]{"-id", "-key"});
+        MyUtil.command_option.put("udd", new String[]{"-n", "-t", "-p"});
 
         while (!over)
         {
@@ -86,10 +26,10 @@ public class Test
 
             switch (command[0])
             {
-                case ADDPERSON:
+                case MyUtil.ADD_PERSON:
                     if (command.length != 4)
                     {// 检查参数个数
-                        System.out.println("Arguments illegal");
+                        System.out.println(MyUtil.PERSON_ERROR_COUNT);
                     }
                     else
                     {
@@ -101,64 +41,64 @@ public class Test
                     }
                     break;
 
-                case ADDDISH:
-                    if (checkCommand(command))
+                case MyUtil.ADD_DISH:
+                    if (MyUtil.checkCommand(command))
                     {
-                        if (checkDouble(command[3]) && checkInt(command[4]))
+                        if (Dish.checkID(command[1])&&MyUtil.checkDouble(command[3]) && MyUtil.checkInt(command[4]))
                         {
                             menu.addDish(command[1], command[2], command[3], command[4]);
                         }
                         else
                         {
-                            System.out.println(ERROEFORM);
+                            System.out.println(MyUtil.ERROR_FORM);
                         }
 
                     }
                     break;
 
-                case CHANGEDISH:
-                    if (checkCommand(command, 2))
+                case MyUtil.CHANGE_DISH:
+                    if (MyUtil.checkCommand(command, 2))
                     {
-                        if ((command[2].equals("-n")) || (command[2].equals("-t") && checkInt(command[3])) || (command[2].equals("-p") && checkDouble(command[3])))
+                        if (Dish.checkID(command[1]) && ((command[2].equals("-n")) || (command[2].equals("-t") && MyUtil.checkInt(command[3])) || (command[2].equals("-p") && MyUtil.checkDouble(command[3]))))
                         {
                             menu.changeDish(command[2], command[1], command[3]);
                         }
                         else
                         {
-                            System.out.println(ERROEFORM);
+                            System.out.println(MyUtil.ERROR_FORM);
                         }
 
                     }
                     break;
 
-                case FINDDISH:
-                    if (checkCommand(command, 1))
+                case MyUtil.FIND_DISH:
+                    if (MyUtil.checkCommand(command, 1))
                     {
-                        if (command[1].equals("-id"))
+                        if (command[1].equals(MyUtil.BY_ID))
                         {
                             menu.searchDishByID(command[2]);
                         }
-                        else if (command[1].equals("-key"))
+                        else if (command[1].equals(MyUtil.BY_KEY))
                         {
                             menu.searchDishByKey(command[2]);
                         }
                     }
                     break;
 
-                case PRINTMENU:
-                    if (checkCommand(command))
+                case MyUtil.PRINT_MENU:
+                    if (MyUtil.checkCommand(command))
                     {
                         menu.printAll();
                     }
                     break;
 
-                case QUIT:
-                    System.out.println("----- Good Bye! -----");
+                case MyUtil.QUIT:
+                    System.out.println(MyUtil.BYE);
                     over = true;
                     break;
 
                 default:
-                    System.out.println("Command not exists");
+                    System.out.println(MyUtil.NO_COMMAND);
                     break;
             }
         }

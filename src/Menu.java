@@ -7,7 +7,7 @@ import java.util.List;
 public class Menu
 {
 
-    private HashMap<String, Dish> menu = new HashMap<String, Dish>();
+    private HashMap<String, Dish> idmenu = new HashMap<String, Dish>();
 
     Menu()
     {
@@ -33,9 +33,9 @@ public class Menu
 
     public void addDish(String DID, String name, String price, String tot)
     {
-        if (menu.containsKey(DID))
+        if (idmenu.containsKey(DID))
         {
-            System.out.println("Dish exists");
+            System.out.println(MyUtil.HAVE_DISH);
         }
         else
         {
@@ -46,7 +46,7 @@ public class Menu
             }
             else
             {
-                menu.put(DID, dish);
+                idmenu.put(DID, dish);
                 System.out.println("Add dish success");
             }
         }
@@ -55,35 +55,45 @@ public class Menu
 
     public void changeDish(String option, String id, String str)
     {
-        Dish dish = this.searchDishByID(id);
+        Dish dish = new Dish();
+        if (!idmenu.containsKey(id))
+        {
+            System.out.println(MyUtil.NO_DISH);
+            dish = null;
+        }
+        else
+        {
+            dish = idmenu.get(id);
+        }
+
         if (dish != null)
         {
             switch (option)
             {
                 case "-n":
                     dish.setName(str);
-                    System.out.println("Update dish's total success");
+                    System.out.println("Update dish's name success");
                     break;
                 case "-t":
-                    if (!Dish.checkPrice(str))
-                    {
-                        System.out.println("Change dish illegal");
-                    }
-                    else
-                    {
-                        dish.setPrice(Double.parseDouble(str));
-                        System.out.println("Update dish's total success");
-                    }
-                    break;
-                case "-p":
                     if (!Dish.checkTot(str))
                     {
-                        System.out.println("Change dish illegal");
+                        System.out.println(MyUtil.CHANG_DISH_ERROR);
                     }
                     else
                     {
                         dish.setPrice(Integer.parseInt(str));
                         System.out.println("Update dish's total success");
+                    }
+                    break;
+                case "-p":
+                    if (!Dish.checkPrice(str))
+                    {
+                        System.out.println(MyUtil.CHANG_DISH_ERROR);
+                    }
+                    else
+                    {
+                        dish.setPrice(Double.parseDouble(str));
+                        System.out.println("Update dish's price success");
                     }
                     break;
                 default:
@@ -99,51 +109,50 @@ public class Menu
             System.out.println("Did input illegal");
             return null;
         }
-        else if (!menu.containsKey(ID))
+        else if (!idmenu.containsKey(ID))
         {
-            System.out.println("Dish does not exist");
+            System.out.println(MyUtil.NO_DISH);
             return null;
         }
         else
         {
-            System.out.println(menu.get(ID).toString());
-            return menu.get(ID);
+            System.out.println(idmenu.get(ID).toString());
+            return idmenu.get(ID);
         }
-
     }
 
     public List<Dish> searchDishByKey(String key)
     {
-        List<Dish> finded = new ArrayList<Dish>();
-        for (String DishID : menu.keySet())
+        List<Dish> found = new ArrayList<Dish>();
+        for (String DishID : idmenu.keySet())
         {
-            if (containKey(menu.get(DishID).getName(), key))
+            if (containKey(idmenu.get(DishID).getName(), key))
             {
-                finded.add(menu.get(DishID));
+                found.add(idmenu.get(DishID));
             }
         }
-        if (finded.isEmpty())
+        if (found.isEmpty())
         {
-            System.out.println("Dish does not exist");
+            System.out.println(MyUtil.NO_DISH);
         }
         else
         {
-            Comparator cmp = new MyComparator();
-            Collections.sort(finded, cmp);
-            for (int i = 0; i < finded.size(); i++)
+            Comparator cmp = new DishComparator();
+            Collections.sort(found, cmp);
+            for (int i = 0; i < found.size(); i++)
             {
-                System.out.println((i + 1) + ". " + finded.get(i).toString());
+                System.out.println((i + 1) + ". " + found.get(i).toString());
             }
         }
-        return finded;
+        return found;
     }
 
     public void printAll()
     {
         List<Dish> all = new ArrayList<Dish>();
-        for (String DishID : menu.keySet())
+        for (String DishID : idmenu.keySet())
         {
-            all.add(menu.get(DishID));
+            all.add(idmenu.get(DishID));
         }
         if (all.isEmpty())
         {
@@ -151,7 +160,7 @@ public class Menu
         }
         else
         {
-            Comparator cmp = new MyComparator();
+            Comparator cmp = new DishComparator();
             Collections.sort(all, cmp);
             for (int i = 0; i < all.size(); i++)
             {
@@ -162,7 +171,7 @@ public class Menu
 
 }
 
-class MyComparator implements Comparator<Dish>
+class DishComparator implements Comparator<Dish>
 {
     @Override
     public int compare(Dish dish1, Dish dish2)

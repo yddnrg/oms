@@ -107,14 +107,14 @@ public class Menu
     public List<Dish> searchDishByKey(String key)
     {
         List<Dish> found = MyUtil.getListByKey(idmenu, key);
-        MyUtil.printForDish(found,false);
+        MyUtil.printForDish(found, false);
         return found;
     }
 
-    public List<Dish> searchDishByKey(String key,int n,int m)
+    public List<Dish> searchDishByKey(String key, int n, int m)
     {
         List<Dish> found = MyUtil.getListByKey(idmenu, key);
-        
+
         return found;
     }
 
@@ -125,10 +125,12 @@ public class Menu
         {
             all.add(idmenu.get(DishID));
         }
-        MyUtil.printForDish(all,true);
+        MyUtil.printForDish(all, true);
 
     }
-    public void printAll(int n,int m){
+
+    public void printAll(int n, int m)
+    {
         List<Dish> all = new ArrayList<Dish>();
     }
 

@@ -58,7 +58,7 @@ public class MyUtil
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }
-    
+
     public static boolean containKey(String str, String key)
     {
         StringBuffer tmp = new StringBuffer();
@@ -74,10 +74,12 @@ public class MyUtil
         }
         return false;
     }
-    public static void printForDish(List<Dish> dishList,boolean all){
+
+    public static void printForDish(List<Dish> dishList, boolean all)
+    {
         if (dishList.isEmpty())
         {
-            System.out.println(all?MyUtil.EMPTY:MyUtil.NO_DISH);
+            System.out.println(all ? MyUtil.EMPTY : MyUtil.NO_DISH);
         }
         else
         {
@@ -88,9 +90,11 @@ public class MyUtil
                 System.out.println((i + 1) + ". " + dishList.get(i).toString());
             }
         }
-        
+
     }
-    public static List<Dish> getListByKey(HashMap<String,Dish> idmenu,String key){
+
+    public static List<Dish> getListByKey(HashMap<String, Dish> idmenu, String key)
+    {
         List<Dish> found = new ArrayList<Dish>();
         for (String DishID : idmenu.keySet())
         {
@@ -104,6 +108,7 @@ public class MyUtil
 
 
 }
+
 class DishComparator implements Comparator<Dish>
 {
     @Override

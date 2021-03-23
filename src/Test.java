@@ -11,8 +11,8 @@ public class Test
 
         MyUtil.command_len.put("nd", new Integer[]{5});
         MyUtil.command_len.put("udd", new Integer[]{4});
-        MyUtil.command_len.put("gd", new Integer[]{3,5});
-        MyUtil.command_len.put("pm", new Integer[]{1,3});
+        MyUtil.command_len.put("gd", new Integer[]{3, 5});
+        MyUtil.command_len.put("pm", new Integer[]{1, 3});
 
         while (!over)
         {
@@ -75,17 +75,19 @@ public class Test
                         }
                         else if (command[1].equals(MyUtil.BY_KEY))
                         {
-                            if(command.length==3){
+                            if (command.length == 3)
+                            {
                                 menu.searchDishByKey(command[2]);
                             }
-                            else if(MyUtil.checkInt(command[3])&&MyUtil.checkInt(command[4]))
+                            else if (MyUtil.checkInt(command[3]) && MyUtil.checkInt(command[4]))
                             {
                                 menu.searchDishByKey(command[2], Integer.parseInt(command[3]), Integer.parseInt(command[4]));
                             }
-                            else{
+                            else
+                            {
                                 System.out.println(MyUtil.ERROR_FORM);
                             }
-                            
+
                         }
                         else
                         {
@@ -97,15 +99,20 @@ public class Test
                 case MyUtil.PRINT_MENU:
                     if (MyUtil.checkCommand(command))
                     {
-                        if(command.length==1){
+                        if (command.length == 1)
+                        {
                             menu.printAll();
-                        }else if(MyUtil.checkInt(command[1])&&MyUtil.checkInt(command[2])){
+                        }
+                        else if (MyUtil.checkInt(command[1]) && MyUtil.checkInt(command[2]))
+                        {
                             menu.printAll(Integer.parseInt(command[1]), Integer.parseInt(command[2]));
 
-                        }else{
+                        }
+                        else
+                        {
                             System.out.println(MyUtil.ERROR_FORM);
                         }
-                        
+
                     }
                     break;
 

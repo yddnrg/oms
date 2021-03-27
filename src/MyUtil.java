@@ -8,31 +8,33 @@ import java.util.regex.Pattern;
 public class MyUtil
 {
     // 指令
-    public final static String QUIT = "QUIT";
-    public final static String ADD_PERSON = "np";
-    public final static String ADD_DISH = "nd";
-    public final static String CHANGE_DISH = "udd";
-    public final static String FIND_DISH = "gd";
-    public final static String PRINT_MENU = "pm";
+    public static final String QUIT = "QUIT";
+    public static final String ADD_PERSON = "np";
+    public static final String ADD_DISH = "nd";
+    public static final String CHANGE_DISH = "udd";
+    public static final String FIND_DISH = "gd";
+    public static final String PRINT_MENU = "pm";
 
-    //选项
-    public final static String BY_ID = "-id";
-    public final static String BY_KEY = "-key";
+    // 选项
+    public static final String BY_ID = "-id";
+    public static final String BY_KEY = "-key";
 
     // 检查选项个数以及选项格式
     public static HashMap<String, Integer[]> command_len = new HashMap<String, Integer[]>();
+    public static HashMap<String, String[]> command_option = new HashMap<String, String[]>();
     // 输出
-    public final static String PERSON_ERROR_COUNT = "Arguments illegal";
-    public final static String ERROR_COUNT = "Params' count illegal";
-    public final static String ERROR_FORM = "Input illegal";
-    public final static String BYE = "----- Good Bye! -----";
-    public final static String NO_COMMAND = "Command not exists";
-    public final static String HAVE_DISH = "Dish exists";
-    public final static String NO_DISH = "Dish does not exist";
-    public final static String CHANG_DISH_ERROR = "Change dish illegal";
-    public final static String EMPTY = "Empty Menu";
+    public static final String PERSON_ERROR_COUNT = "Arguments illegal";
+    public static final String ERROR_COUNT = "Params' count illegal";
+    public static final String ERROR_FORM = "Input illegal";
+    public static final String BYE = "----- Good Bye! -----";
+    public static final String NO_COMMAND = "Command not exists";
+    public static final String HAVE_DISH = "Dish exists";
+    public static final String NO_DISH = "Dish does not exist";
+    public static final String CHANG_DISH_ERROR = "Change dish illegal";
+    public static final String EMPTY = "Empty Menu";
+    public static final String ERROR_ID = "Did input illegal";
 
-    public static boolean checkCommand(String[] command)
+    public static boolean checkCommandLen(String[] command)
     {
         for (Integer len : command_len.get(command[0]))
         {
@@ -43,6 +45,27 @@ public class MyUtil
         }
         System.out.println(ERROR_COUNT);
         return false;
+    }
+
+    public static boolean checkCommandOption(String[] command, int place)
+    {
+        if (command.length > place)
+        {
+            for (String op : command_option.get(command[0]))
+            {
+                if (command[place].equals(op))
+                {
+                    return true;
+                }
+            }
+            System.out.println(NO_COMMAND);
+            return false;
+        }
+        else
+        {
+            System.out.println(ERROR_COUNT);
+            return false;
+        }
     }
 
     public static boolean checkInt(String str)
@@ -106,6 +129,17 @@ public class MyUtil
         return found;
     }
 
+    public static boolean checkRepeatName(HashMap<String, Dish> idmenu, String name)
+    {
+        for (String id : idmenu.keySet())
+        {
+            if (idmenu.get(id).getName().equals(name))
+            {
+                return false;
+            }
+        }
+        return true;
+    }
 
 }
 

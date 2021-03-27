@@ -22,7 +22,7 @@ public class Dish
 
     public static Dish newDish(String DID, String name, String price, String tot)
     {
-        if (checkID(DID) && checkPrice(price) && checkTot(tot))
+        if (checkID(DID) && checkName(name) && checkPrice(price) && checkTot(tot))
         {
             return new Dish(DID, name, price, tot);
         }
@@ -96,6 +96,15 @@ public class Dish
         String regex = "^\\d+";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(tot).matches();
+
+    }
+
+    public static boolean checkName(String name)
+    {
+
+        String regex = "[0-9a-zA-Z]+";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(name).matches();
 
     }
 

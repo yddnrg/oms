@@ -16,7 +16,11 @@ public class Menu
 
     public void addDish(String DID, String name, String price, String tot)
     {
-        if (idmenu.containsKey(DID))
+        if (!Dish.checkID(DID))
+        {
+            System.out.println(MyUtil.ERROR_ID);
+        }
+        else if (idmenu.containsKey(DID))
         {
             System.out.println(MyUtil.HAVE_DISH);
         }
@@ -25,7 +29,11 @@ public class Menu
             Dish dish = Dish.newDish(DID, name, price, tot);
             if (dish == null)
             {
-                System.out.println("New dish input illegal");
+                System.out.println("New dish's attributes input illegal");
+            }
+            else if (!MyUtil.checkRepeatName(idmenu, name))
+            {
+                System.out.println("Name repeated");
             }
             else
             {
@@ -38,8 +46,14 @@ public class Menu
 
     public void changeDish(String option, String id, String str)
     {
+
         Dish dish = new Dish();
-        if (!idmenu.containsKey(id))
+        if (!Dish.checkID(id))
+        {
+            System.out.println(MyUtil.ERROR_ID);
+            dish = null;
+        }
+        else if (!idmenu.containsKey(id))
         {
             System.out.println(MyUtil.NO_DISH);
             dish = null;
@@ -54,24 +68,35 @@ public class Menu
             switch (option)
             {
                 case "-n":
-                    dish.setName(str);
-                    System.out.println("Update dish's name success");
+                    if (!Dish.checkName(str))
+                    {
+                        System.out.println("New name input illegal");
+                    }
+                    else if (!MyUtil.checkRepeatName(idmenu, str))
+                    {
+                        System.out.println("Name repeated");
+                    }
+                    else
+                    {
+                        dish.setName(str);
+                        System.out.println("Update dish's name success");
+                    }
                     break;
                 case "-t":
                     if (!Dish.checkTot(str))
                     {
-                        System.out.println(MyUtil.CHANG_DISH_ERROR);
+                        System.out.println("Change dish's total illegal");
                     }
                     else
                     {
-                        dish.setPrice(Integer.parseInt(str));
+                        dish.setTot(Integer.parseInt(str));
                         System.out.println("Update dish's total success");
                     }
                     break;
                 case "-p":
                     if (!Dish.checkPrice(str))
                     {
-                        System.out.println(MyUtil.CHANG_DISH_ERROR);
+                        System.out.println("Change dish's price illegal");
                     }
                     else
                     {

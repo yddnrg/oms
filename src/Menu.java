@@ -1,6 +1,4 @@
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 
@@ -41,7 +39,6 @@ public class Menu
                 System.out.println("Add dish success");
             }
         }
-
     }
 
     public void changeDish(String option, String id, String str)

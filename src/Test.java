@@ -42,31 +42,14 @@ public class Test
                 case MyUtil.ADD_DISH:
                     if (MyUtil.checkCommandLen(command))
                     {
-                        if (MyUtil.checkDouble(command[3]) && MyUtil.checkInt(command[4]))
-                        {
                             menu.addDish(command[1], command[2], command[3], command[4]);
-                        }
-                        else
-                        {
-                            System.out.println(MyUtil.ERROR_FORM);
-                        }
-
                     }
                     break;
 
                 case MyUtil.CHANGE_DISH:
-                    if (MyUtil.checkCommandOption(command, 2) && MyUtil.checkCommandLen(command))
+                    if (MyUtil.checkCommandOption(command, 1) && MyUtil.checkCommandLen(command))
                     {
-                        if (((command[2].equals("-n")) || (command[2].equals("-t") && MyUtil.checkInt(command[3]))
-                                || (command[2].equals("-p") && MyUtil.checkDouble(command[3]))))
-                        {
-                            menu.changeDish(command[2], command[1], command[3]);
-                        }
-                        else
-                        {
-                            System.out.println(MyUtil.ERROR_FORM);
-                        }
-
+                            menu.changeDish(command[1], command[2], command[3]);
                     }
                     break;
 
@@ -79,24 +62,7 @@ public class Test
                         }
                         else if (command[1].equals(MyUtil.BY_KEY))
                         {
-                            if (command.length == 3)
-                            {
-                                menu.searchDishByKey(command[2]);
-                            }
-                            else if (MyUtil.checkInt(command[3]) && MyUtil.checkInt(command[4]))
-                            {
-                                menu.searchDishByKey(command[2], Integer.parseInt(command[3]),
-                                        Integer.parseInt(command[4]));
-                            }
-                            else
-                            {
-                                System.out.println(MyUtil.ERROR_FORM);
-                            }
-
-                        }
-                        else
-                        {
-                            System.out.println(MyUtil.ERROR_FORM);
+                            menu.searchDishByKey(command[2]);
                         }
                     }
                     break;
@@ -104,20 +70,7 @@ public class Test
                 case MyUtil.PRINT_MENU:
                     if (MyUtil.checkCommandLen(command))
                     {
-                        if (command.length == 1)
-                        {
-                            menu.printAll();
-                        }
-                        else if (MyUtil.checkInt(command[1]) && MyUtil.checkInt(command[2]))
-                        {
-                            menu.printAll(Integer.parseInt(command[1]), Integer.parseInt(command[2]));
-
-                        }
-                        else
-                        {
-                            System.out.println(MyUtil.ERROR_FORM);
-                        }
-
+                        menu.printAll();
                     }
                     break;
 

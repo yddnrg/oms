@@ -58,14 +58,10 @@ public class MyUtil
                     return true;
                 }
             }
-            System.out.println(NO_COMMAND);
-            return false;
         }
-        else
-        {
-            System.out.println(ERROR_COUNT);
-            return false;
-        }
+
+        System.out.println(NO_COMMAND);
+        return false;
     }
 
     public static boolean checkInt(String str)

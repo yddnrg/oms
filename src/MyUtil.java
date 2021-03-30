@@ -27,7 +27,7 @@ public class MyUtil
     public static final String ERROR_COUNT = "Params' count illegal";
     public static final String ERROR_FORM = "Input illegal";
     public static final String BYE = "----- Good Bye! -----";
-    public static final String NO_COMMAND = "Command not exists";
+    public static final String NO_COMMAND = "Command not exist";
     public static final String HAVE_DISH = "Dish exists";
     public static final String NO_DISH = "Dish does not exist";
     public static final String CHANG_DISH_ERROR = "Change dish illegal";

@@ -71,7 +71,7 @@ public class Menu
                     }
                     else if (!MyUtil.checkRepeatName(idmenu, str))
                     {
-                        System.out.println("Name repeated");
+                        System.out.println("New name repeated");
                     }
                     else
                     {

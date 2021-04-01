@@ -5,8 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.regex.Pattern;
 
-public class MyUtil
-{
+public class MyUtil {
     // 指令
     public static final String QUIT = "QUIT";
     public static final String ADD_PERSON = "np";
@@ -34,12 +33,9 @@ public class MyUtil
     public static final String EMPTY = "Empty Menu";
     public static final String ERROR_ID = "Did input illegal";
 
-    public static boolean checkCommandLen(String[] command)
-    {
-        for (Integer len : command_len.get(command[0]))
-        {
-            if (command.length == len)
-            {
+    public static boolean checkCommandLen(String[] command) {
+        for (Integer len : command_len.get(command[0])) {
+            if (command.length == len) {
                 return true;
             }
         }
@@ -47,14 +43,10 @@ public class MyUtil
         return false;
     }
 
-    public static boolean checkCommandOption(String[] command, int place)
-    {
-        if (command.length > place)
-        {
-            for (String op : command_option.get(command[0]))
-            {
-                if (command[place].equals(op))
-                {
+    public static boolean checkCommandOption(String[] command, int place) {
+        if (command.length > place) {
+            for (String op : command_option.get(command[0])) {
+                if (command[place].equals(op)) {
                     return true;
                 }
             }
@@ -64,28 +56,23 @@ public class MyUtil
         return false;
     }
 
-    public static boolean checkInt(String str)
-    {
+    public static boolean checkInt(String str) {
         String regex = "^(-)?\\d+";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }
 
-    public static boolean checkDouble(String str)
-    {
+    public static boolean checkDouble(String str) {
         String regex = "^(-?\\d+)(\\.\\d+)?";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }
 
-    public static boolean containKey(String str, String key)
-    {
+    public static boolean containKey(String str, String key) {
         StringBuffer tmp = new StringBuffer();
-        for (int i = 0; i + key.length() <= str.length(); i++)
-        {
+        for (int i = 0; i + key.length() <= str.length(); i++) {
             tmp.append(str.substring(i, i + key.length()));
-            if (tmp.toString().compareToIgnoreCase(key) == 0)
-            {
+            if (tmp.toString().compareToIgnoreCase(key) == 0) {
                 return true;
             }
 
@@ -94,43 +81,32 @@ public class MyUtil
         return false;
     }
 
-    public static void printForDish(List<Dish> dishList, boolean all)
-    {
-        if (dishList.isEmpty())
-        {
+    public static void printForDish(List<Dish> dishList, boolean all) {
+        if (dishList.isEmpty()) {
             System.out.println(all ? MyUtil.EMPTY : MyUtil.NO_DISH);
-        }
-        else
-        {
+        } else {
             Comparator cmp = new DishComparator();
             Collections.sort(dishList, cmp);
-            for (int i = 0; i < dishList.size(); i++)
-            {
+            for (int i = 0; i < dishList.size(); i++) {
                 System.out.println((i + 1) + ". " + dishList.get(i).toString());
             }
         }
 
     }
 
-    public static List<Dish> getListByKey(HashMap<String, Dish> idmenu, String key)
-    {
+    public static List<Dish> getListByKey(HashMap<String, Dish> idmenu, String key) {
         List<Dish> found = new ArrayList<Dish>();
-        for (String DishID : idmenu.keySet())
-        {
-            if (MyUtil.containKey(idmenu.get(DishID).getName(), key))
-            {
+        for (String DishID : idmenu.keySet()) {
+            if (MyUtil.containKey(idmenu.get(DishID).getName(), key)) {
                 found.add(idmenu.get(DishID));
             }
         }
         return found;
     }
 
-    public static boolean checkRepeatName(HashMap<String, Dish> idmenu, String name)
-    {
-        for (String id : idmenu.keySet())
-        {
-            if (idmenu.get(id).getName().equals(name))
-            {
+    public static boolean checkRepeatName(HashMap<String, Dish> idmenu, String name) {
+        for (String id : idmenu.keySet()) {
+            if (idmenu.get(id).getName().equals(name)) {
                 return false;
             }
         }
@@ -139,25 +115,16 @@ public class MyUtil
 
 }
 
-class DishComparator implements Comparator<Dish>
-{
+class DishComparator implements Comparator<Dish> {
     @Override
-    public int compare(Dish dish1, Dish dish2)
-    {
-        if (dish1.getDID().charAt(0) == 'H' && (dish2.getDID().charAt(0) == 'C' || dish2.getDID().charAt(0) == 'O'))
-        {
+    public int compare(Dish dish1, Dish dish2) {
+        if (dish1.getDID().charAt(0) == 'H' && (dish2.getDID().charAt(0) == 'C' || dish2.getDID().charAt(0) == 'O')) {
             return -1;
-        }
-        else if (dish1.getDID().charAt(0) == 'C' && dish2.getDID().charAt(0) == 'O')
-        {
+        } else if (dish1.getDID().charAt(0) == 'C' && dish2.getDID().charAt(0) == 'O') {
             return -1;
-        }
-        else if (dish1.getDID().charAt(0) == dish2.getDID().charAt(0))
-        {
+        } else if (dish1.getDID().charAt(0) == dish2.getDID().charAt(0)) {
             return dish1.getDID().compareTo(dish2.getDID()) > 0 ? 1 : -1;
-        }
-        else
-        {
+        } else {
             return 1;
         }
     }

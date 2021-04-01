@@ -61,10 +61,8 @@ public class Test {
                 break;
 
             case MyUtil.QUIT:
-                if (MyUtil.checkCommandLen(command)) {
-                    System.out.println(MyUtil.BYE);
-                    over = true;
-                }
+                System.out.println(MyUtil.BYE);
+                over = true;
                 break;
 
             default:

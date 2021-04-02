@@ -22,7 +22,6 @@ public class MyUtil {
     public static HashMap<String, Integer[]> command_len = new HashMap<String, Integer[]>();
     public static HashMap<String, String[]> command_option = new HashMap<String, String[]>();
     // 输出
-    public static final String PERSON_ERROR_COUNT = "Arguments illegal";
     public static final String ERROR_COUNT = "Params' count illegal";
     public static final String ERROR_FORM = "Input illegal";
     public static final String BYE = "----- Good Bye! -----";

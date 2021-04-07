@@ -52,7 +52,7 @@ public class Test {
                         if (command.length == 3) {
                             menu.searchDishByKey(command[2]);
                         } else if (command.length == 5) {
-                            menu.searchDishByKey(command[2],command[3],command[4]);
+                            menu.searchDishByKey(command[2], command[3], command[4]);
                         }
                     }
                 }

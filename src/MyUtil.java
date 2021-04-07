@@ -38,6 +38,7 @@ public class MyUtil {
     public static final String INNER_PAGE_EMPTY = "Menu is empty, exit page check mode";
     public static final String INNER_FIRST_PAGE = "This is the first page";
     public static final String INNER_LAST_PAGE = "This is the last page";
+    public static final String INNER_HELP = "n-next page,l-last page,f-first page,q-quit";
 
     public static boolean checkCommandLen(String[] command) {
         for (Integer len : command_len.get(command[0])) {
@@ -62,13 +63,19 @@ public class MyUtil {
         return false;
     }
 
-    public static boolean checkPositiveInt(String str) {
+    public static boolean checkInt(String str) {
+        String regex = "^-?\\d+";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(str).matches();
+    }
+
+    public static boolean checkNoNegativeInt(String str) {
         String regex = "^\\d+";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }
 
-    public static boolean checkPositiveDouble(String str) {
+    public static boolean checkNoNegativeDouble(String str) {
         String regex = "^\\d+(\\.\\d+)?";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
@@ -87,54 +94,21 @@ public class MyUtil {
         return false;
     }
 
-    public static void printForDish(List<Dish> dishList, boolean all) {
-        if (dishList.isEmpty()) {
-            System.out.println(all ? MyUtil.EMPTY : MyUtil.NO_DISH);
-        } else {
-            Comparator cmp = new DishComparator();
-            Collections.sort(dishList, cmp);
-            for (int i = 0; i < dishList.size(); i++) {
-                System.out.println((i + 1) + ". " + dishList.get(i).toString());
-            }
+    public static void printComparedDishList(List<Dish> dishList, int left, int right) {
+        for (int i = left; i < right; i++) {
+            System.out.println((i + 1) + ". " + dishList.get(i).toString());
         }
-
     }
 
-    public static void printForDishByPage(List<Dish> dishList, boolean all, int n, int m) {
-        int totPage = 0, lastPage = 0;
-        if (dishList.isEmpty()) {
-            System.out.println(all ? MyUtil.INNER_PAGE_EMPTY : MyUtil.NO_DISH);
-            return;
-        } else {
-            Comparator cmp = new DishComparator();
-            Collections.sort(dishList, cmp);
-            totPage = dishList.size() / m;
-            lastPage = dishList.size() % m;
-        }
-        Scanner in = new Scanner(System.in);
-        boolean over = false;
-        String op;// 储存单行
+    public static void printPageDishList(List<Dish> dishList, int now_page, int last_page, int tot_page, int page_num) {
+        int left = (now_page - 1) * page_num;
+        int right = left + (now_page == tot_page ? last_page : page_num);
 
-        while (!over) {
-            op = in.nextLine();
-            String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
-            switch (command[0]) {
-            case "n":
-                break;
-            case "l":
-                break;
-            case "f":
-                break;
-            case "q":
-                System.out.println(MyUtil.INNER_QUIT);
-                over = true;
-                break;
-            default:
-                System.out.println(MyUtil.INNER_NO_COMMAND);
-                break;
-            }
+        System.out.println("Page: " + now_page);
+        for (int i = left; i < right; i++) {
+            System.out.println((i - left + 1) + ". " + dishList.get(i).toString());
         }
-        System.exit(0);
+        System.out.println(MyUtil.INNER_HELP);
     }
 
     public static List<Dish> getListByKey(HashMap<String, Dish> idmenu, String key) {
@@ -156,19 +130,4 @@ public class MyUtil {
         return true;
     }
 
-}
-
-class DishComparator implements Comparator<Dish> {
-    @Override
-    public int compare(Dish dish1, Dish dish2) {
-        if (dish1.getDID().charAt(0) == 'H' && (dish2.getDID().charAt(0) == 'C' || dish2.getDID().charAt(0) == 'O')) {
-            return -1;
-        } else if (dish1.getDID().charAt(0) == 'C' && dish2.getDID().charAt(0) == 'O') {
-            return -1;
-        } else if (dish1.getDID().charAt(0) == dish2.getDID().charAt(0)) {
-            return dish1.getDID().compareTo(dish2.getDID()) > 0 ? 1 : -1;
-        } else {
-            return 1;
-        }
-    }
 }

@@ -1,6 +1,9 @@
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Scanner;
 
 public class Menu {
 
@@ -30,7 +33,7 @@ public class Menu {
 
     public void changeDish(String option, String id, String str) {
 
-        Dish dish = new Dish();
+        Dish dish;
         if (!Dish.checkID(id)) {
             System.out.println(MyUtil.ERROR_ID);
             dish = null;
@@ -90,17 +93,17 @@ public class Menu {
 
     public List<Dish> searchDishByKey(String key) {
         List<Dish> found = MyUtil.getListByKey(idmenu, key);
-        MyUtil.printForDish(found, false);
+        printDishList(found, false);
         return found;
     }
 
     public List<Dish> searchDishByKey(String key, String n, String m) {
-        if (!MyUtil.checkPositiveInt(n) || !MyUtil.checkPositiveInt(m)) {
+        if (!MyUtil.checkInt(n) || !MyUtil.checkNoNegativeInt(m)) {
             System.out.println(MyUtil.ERROR_PAGE);
             return null;
         } else {
             List<Dish> found = MyUtil.getListByKey(idmenu, key);
-            MyUtil.printForDishByPage(found, false, Integer.parseInt(n), Integer.parseInt(m));
+            printForDishByPage(found, false, Integer.parseInt(n), Integer.parseInt(m));
             return found;
         }
     }
@@ -110,12 +113,12 @@ public class Menu {
         for (String DishID : idmenu.keySet()) {
             all.add(idmenu.get(DishID));
         }
-        MyUtil.printForDish(all, true);
+        printDishList(all, true);
 
     }
 
     public void printAll(String n, String m) {
-        if (!MyUtil.checkPositiveInt(n) || !MyUtil.checkPositiveInt(m)) {
+        if (!MyUtil.checkInt(n) || !MyUtil.checkNoNegativeInt(m) || Integer.parseInt(m) == 0) {
             System.out.println(MyUtil.ERROR_PAGE);
             return;
         } else {
@@ -123,8 +126,96 @@ public class Menu {
             for (String DishID : idmenu.keySet()) {
                 all.add(idmenu.get(DishID));
             }
-            MyUtil.printForDishByPage(all, true, Integer.parseInt(n), Integer.parseInt(m));
+            printForDishByPage(all, true, Integer.parseInt(n), Integer.parseInt(m));
         }
     }
 
+    public static void printDishList(List<Dish> dishList, boolean all) {
+        if (dishList.isEmpty()) {
+            System.out.println(all ? MyUtil.EMPTY : MyUtil.NO_DISH);
+        } else {
+            Comparator cmp = new DishComparator();
+            Collections.sort(dishList, cmp);
+            MyUtil.printComparedDishList(dishList, 0, dishList.size());
+        }
+
+    }
+
+    public static void printForDishByPage(List<Dish> dishList, boolean all, int n, int m) {
+        int tot_page = 0, last_page = 0, now_left = 0, now_right = 0, now_page = 0;
+        if (dishList.isEmpty()) {
+            System.out.println(all ? MyUtil.INNER_PAGE_EMPTY : MyUtil.NO_DISH);
+            return;
+        } else {
+            Comparator cmp = new DishComparator();
+            Collections.sort(dishList, cmp);
+            last_page = dishList.size() % m == 0 ? m : dishList.size() % m;
+            tot_page = dishList.size() % m == 0 ? dishList.size() / m : dishList.size() / m + 1;
+            if (n < 1) {
+                n = 1;
+            } else if (n > tot_page) {
+                n = tot_page;
+            }
+            now_page = n;
+            MyUtil.printPageDishList(dishList, now_page, last_page, tot_page, m);
+            innerDishPrintCommand(dishList, now_page, last_page, tot_page, m);
+        }
+    }
+
+    public static void innerDishPrintCommand(List<Dish> dishList, int now_page, int last_page, int tot_page,
+            int page_num) {
+        Scanner in = new Scanner(System.in);
+        boolean over = false;
+        String op;// 储存单行
+
+        while (!over) {
+            op = in.nextLine();
+            String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
+            switch (command[0]) {
+            case "n":
+                if (now_page != tot_page) {
+                    now_page++;
+                    MyUtil.printPageDishList(dishList, now_page, last_page, tot_page, page_num);
+                } else {
+                    System.out.println(MyUtil.INNER_LAST_PAGE);
+                }
+                break;
+            case "l":
+                if (now_page != 1) {
+                    now_page--;
+                    MyUtil.printPageDishList(dishList, now_page, last_page, tot_page, page_num);
+                } else {
+                    System.out.println(MyUtil.INNER_FIRST_PAGE);
+                }
+                break;
+            case "f":
+                now_page = 1;
+                MyUtil.printPageDishList(dishList, now_page, last_page, tot_page, page_num);
+                break;
+            case "q":
+                System.out.println(MyUtil.INNER_QUIT);
+                over = true;
+                break;
+            default:
+                System.out.println(MyUtil.INNER_NO_COMMAND);
+                break;
+            }
+        }
+    }
+
+}
+
+class DishComparator implements Comparator<Dish> {
+    @Override
+    public int compare(Dish dish1, Dish dish2) {
+        if (dish1.getDID().charAt(0) == 'H' && (dish2.getDID().charAt(0) == 'C' || dish2.getDID().charAt(0) == 'O')) {
+            return -1;
+        } else if (dish1.getDID().charAt(0) == 'C' && dish2.getDID().charAt(0) == 'O') {
+            return -1;
+        } else if (dish1.getDID().charAt(0) == dish2.getDID().charAt(0)) {
+            return dish1.getDID().compareTo(dish2.getDID()) > 0 ? 1 : -1;
+        } else {
+            return 1;
+        }
+    }
 }

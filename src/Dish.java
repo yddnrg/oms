@@ -67,13 +67,13 @@ public class Dish {
 
     public static boolean checkPrice(String price) {
 
-        return MyUtil.checkPositiveDouble(price);
+        return MyUtil.checkNoNegativeDouble(price);
 
     }
 
     public static boolean checkTot(String tot) {
 
-        return MyUtil.checkPositiveInt(tot);
+        return MyUtil.checkNoNegativeInt(tot);
 
     }
 

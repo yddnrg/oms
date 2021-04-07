@@ -11,8 +11,8 @@ public class Test {
         MyUtil.command_len.put("QUIT", new Integer[] { 1 });
         MyUtil.command_len.put("nd", new Integer[] { 5 });
         MyUtil.command_len.put("udd", new Integer[] { 4 });
-        MyUtil.command_len.put("gd", new Integer[] { 3 });
-        MyUtil.command_len.put("pm", new Integer[] { 1 });
+        MyUtil.command_len.put("gd", new Integer[] { 3, 5 });
+        MyUtil.command_len.put("pm", new Integer[] { 1, 3 });
         MyUtil.command_len.put("QUIT", new Integer[] { 1 });
 
         MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
@@ -49,14 +49,22 @@ public class Test {
                     if (command[1].equals(MyUtil.BY_ID)) {
                         menu.searchDishByID(command[2]);
                     } else if (command[1].equals(MyUtil.BY_KEY)) {
-                        menu.searchDishByKey(command[2]);
+                        if (command.length == 3) {
+                            menu.searchDishByKey(command[2]);
+                        } else if (command.length == 5) {
+                            menu.searchDishByKey(command[2],command[3],command[4]);
+                        }
                     }
                 }
                 break;
 
             case MyUtil.PRINT_MENU:
                 if (MyUtil.checkCommandLen(command)) {
-                    menu.printAll();
+                    if (command.length == 1) {
+                        menu.printAll();
+                    } else if (command.length == 3) {
+                        menu.printAll(command[1], command[2]);
+                    }
                 }
                 break;
 

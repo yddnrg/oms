@@ -94,10 +94,15 @@ public class Menu {
         return found;
     }
 
-    public List<Dish> searchDishByKey(String key, int n, int m) {
-        List<Dish> found = MyUtil.getListByKey(idmenu, key);
-
-        return found;
+    public List<Dish> searchDishByKey(String key, String n, String m) {
+        if (!MyUtil.checkPositiveInt(n) || !MyUtil.checkPositiveInt(m)) {
+            System.out.println(MyUtil.ERROR_PAGE);
+            return null;
+        } else {
+            List<Dish> found = MyUtil.getListByKey(idmenu, key);
+            MyUtil.printForDishByPage(found, false, Integer.parseInt(n), Integer.parseInt(m));
+            return found;
+        }
     }
 
     public void printAll() {
@@ -109,8 +114,17 @@ public class Menu {
 
     }
 
-    public void printAll(int n, int m) {
-        List<Dish> all = new ArrayList<Dish>();
+    public void printAll(String n, String m) {
+        if (!MyUtil.checkPositiveInt(n) || !MyUtil.checkPositiveInt(m)) {
+            System.out.println(MyUtil.ERROR_PAGE);
+            return;
+        } else {
+            List<Dish> all = new ArrayList<Dish>();
+            for (String DishID : idmenu.keySet()) {
+                all.add(idmenu.get(DishID));
+            }
+            MyUtil.printForDishByPage(all, true, Integer.parseInt(n), Integer.parseInt(m));
+        }
     }
 
 }

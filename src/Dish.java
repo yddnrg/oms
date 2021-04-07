@@ -67,17 +67,13 @@ public class Dish {
 
     public static boolean checkPrice(String price) {
 
-        String regex = "^\\d+(\\.\\d+)?";
-        Pattern pattern = Pattern.compile(regex);
-        return pattern.matcher(price).matches();
+        return MyUtil.checkPositiveDouble(price);
 
     }
 
     public static boolean checkTot(String tot) {
 
-        String regex = "^\\d+";
-        Pattern pattern = Pattern.compile(regex);
-        return pattern.matcher(tot).matches();
+        return MyUtil.checkPositiveInt(tot);
 
     }
 

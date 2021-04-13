@@ -97,15 +97,10 @@ public class Menu {
         return found;
     }
 
-    public List<Dish> searchDishByKey(String key, String n, String m) {
-        if (!MyUtil.checkInt(n) || !MyUtil.checkNoNegativeInt(m)) {
-            System.out.println(MyUtil.ERROR_PAGE);
-            return null;
-        } else {
-            List<Dish> found = MyUtil.getListByKey(idmenu, key);
-            printForDishByPage(found, false, Integer.parseInt(n), Integer.parseInt(m));
-            return found;
-        }
+    public List<Dish> searchDishByKey(String key, String nStr, String mStr) {
+        List<Dish> found = MyUtil.getListByKey(idmenu, key);
+        printForDishByPage(found, false, nStr, mStr);
+        return found;
     }
 
     public void printAll() {
@@ -117,17 +112,12 @@ public class Menu {
 
     }
 
-    public void printAll(String n, String m) {
-        if (!MyUtil.checkInt(n) || !MyUtil.checkNoNegativeInt(m) || Integer.parseInt(m) == 0) {
-            System.out.println(MyUtil.ERROR_PAGE);
-            return;
-        } else {
-            List<Dish> all = new ArrayList<Dish>();
-            for (String DishID : idmenu.keySet()) {
-                all.add(idmenu.get(DishID));
-            }
-            printForDishByPage(all, true, Integer.parseInt(n), Integer.parseInt(m));
+    public void printAll(String nStr, String mStr) {
+        List<Dish> all = new ArrayList<Dish>();
+        for (String DishID : idmenu.keySet()) {
+            all.add(idmenu.get(DishID));
         }
+        printForDishByPage(all, true, nStr, mStr);
     }
 
     public static void printDishList(List<Dish> dishList, boolean all) {
@@ -141,12 +131,16 @@ public class Menu {
 
     }
 
-    public static void printForDishByPage(List<Dish> dishList, boolean all, int n, int m) {
+    public static void printForDishByPage(List<Dish> dishList, boolean all, String nStr, String mStr) {
         int tot_page = 0, last_page = 0, now_left = 0, now_right = 0, now_page = 0;
         if (dishList.isEmpty()) {
             System.out.println(all ? MyUtil.INNER_PAGE_EMPTY : MyUtil.NO_DISH);
             return;
+        } else if (!MyUtil.checkInt(nStr) || !MyUtil.checkNoNegativeInt(mStr) || Integer.parseInt(mStr) == 0) {
+            System.out.println(MyUtil.ERROR_PAGE);
+            return;
         } else {
+            int n = Integer.parseInt(nStr), m = Integer.parseInt(mStr);
             Comparator cmp = new DishComparator();
             Collections.sort(dishList, cmp);
             last_page = dishList.size() % m == 0 ? m : dishList.size() % m;
@@ -164,13 +158,16 @@ public class Menu {
 
     public static void innerDishPrintCommand(List<Dish> dishList, int now_page, int last_page, int tot_page,
             int page_num) {
-        Scanner in = new Scanner(System.in);
         boolean over = false;
         String op;// 储存单行
 
         while (!over) {
-            op = in.nextLine();
+            op = MyUtil.in.nextLine();
             String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
+            if(command.length!=1){
+                System.out.println(MyUtil.INNER_NO_COMMAND);
+                continue;
+            }
             switch (command[0]) {
             case "n":
                 if (now_page != tot_page) {

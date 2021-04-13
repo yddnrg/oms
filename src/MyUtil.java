@@ -40,6 +40,8 @@ public class MyUtil {
     public static final String INNER_LAST_PAGE = "This is the last page";
     public static final String INNER_HELP = "n-next page,l-last page,f-first page,q-quit";
 
+    public static Scanner in = new Scanner(System.in);
+    
     public static boolean checkCommandLen(String[] command) {
         for (Integer len : command_len.get(command[0])) {
             if (command.length == len) {

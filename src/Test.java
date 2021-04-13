@@ -1,12 +1,12 @@
 import java.util.Scanner;
 
 public class Test {
+
     public static void main(String[] args) {
-        Scanner in = new Scanner(System.in);
+
         Menu menu = new Menu();
         boolean over = false;
         String op;// 储存单行
-
         MyUtil.command_len.put("np", new Integer[] { 4 });
         MyUtil.command_len.put("QUIT", new Integer[] { 1 });
         MyUtil.command_len.put("nd", new Integer[] { 5 });
@@ -19,7 +19,7 @@ public class Test {
         MyUtil.command_option.put("udd", new String[] { "-n", "-t", "-p" });
 
         while (!over) {
-            op = in.nextLine();
+            op = MyUtil.in.nextLine();
             String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
 
             switch (command[0]) {

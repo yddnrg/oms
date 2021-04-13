@@ -17,6 +17,7 @@ public class Dish {
         this.tot = Integer.parseInt(tot);
     }
 
+    // 创建新dish，如果数据错误返回null
     public static Dish newDish(String DID, String name, String price, String tot) {
         if (checkID(DID) && checkName(name) && checkPrice(price) && checkTot(tot)) {
             return new Dish(DID, name, price, tot);
@@ -62,8 +63,6 @@ public class Dish {
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(id).matches();
     }
-
-    // public static boolean checkDishName(String name)
 
     public static boolean checkPrice(String price) {
 

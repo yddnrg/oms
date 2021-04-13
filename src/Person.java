@@ -57,6 +57,7 @@ public class Person {
 
     }
 
+    // 创建一个person，若数据格式错误则返回null
     public static Person addPerson(String name, String sexString, String phoneNum) {
 
         Person tmp_person = new Person();

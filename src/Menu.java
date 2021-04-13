@@ -3,7 +3,6 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
-import java.util.Scanner;
 
 public class Menu {
 
@@ -13,6 +12,7 @@ public class Menu {
 
     }
 
+    // 在map中添加dish
     public void addDish(String DID, String name, String price, String tot) {
         if (!Dish.checkID(DID)) {
             System.out.println(MyUtil.ERROR_ID);
@@ -31,6 +31,7 @@ public class Menu {
         }
     }
 
+    // 根据选项修改菜品选项
     public void changeDish(String option, String id, String str) {
 
         Dish dish;
@@ -78,6 +79,7 @@ public class Menu {
         }
     }
 
+    // 根据Id搜索dish
     public Dish searchDishByID(String ID) {
         if (!Dish.checkID(ID)) {
             System.out.println("Did input illegal");
@@ -91,6 +93,7 @@ public class Menu {
         }
     }
 
+    // 根据key搜索dish 并返回一个list
     public List<Dish> searchDishByKey(String key) {
         List<Dish> found = MyUtil.getListByKey(idmenu, key);
         printDishList(found, false);
@@ -120,6 +123,7 @@ public class Menu {
         printForDishByPage(all, true, nStr, mStr);
     }
 
+    //不按页输出List,all用来判断当list为空时的输出语句
     public static void printDishList(List<Dish> dishList, boolean all) {
         if (dishList.isEmpty()) {
             System.out.println(all ? MyUtil.EMPTY : MyUtil.NO_DISH);
@@ -131,6 +135,7 @@ public class Menu {
 
     }
 
+    //按页输出list
     public static void printForDishByPage(List<Dish> dishList, boolean all, String nStr, String mStr) {
         int tot_page = 0, last_page = 0, now_left = 0, now_right = 0, now_page = 0;
         if (dishList.isEmpty()) {
@@ -156,6 +161,7 @@ public class Menu {
         }
     }
 
+    //内嵌环境
     public static void innerDishPrintCommand(List<Dish> dishList, int now_page, int last_page, int tot_page,
             int page_num) {
         boolean over = false;
@@ -164,7 +170,7 @@ public class Menu {
         while (!over) {
             op = MyUtil.in.nextLine();
             String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
-            if(command.length!=1){
+            if (command.length != 1) {
                 System.out.println(MyUtil.INNER_NO_COMMAND);
                 continue;
             }

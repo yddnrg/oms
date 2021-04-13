@@ -7,6 +7,8 @@ public class Test {
         Menu menu = new Menu();
         boolean over = false;
         String op;// 储存单行
+
+        // 添加指令及其可能的参数数量 
         MyUtil.command_len.put("np", new Integer[] { 4 });
         MyUtil.command_len.put("QUIT", new Integer[] { 1 });
         MyUtil.command_len.put("nd", new Integer[] { 5 });
@@ -15,6 +17,7 @@ public class Test {
         MyUtil.command_len.put("pm", new Integer[] { 1, 3 });
         MyUtil.command_len.put("QUIT", new Integer[] { 1 });
 
+        // 添加指令及其选项
         MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
         MyUtil.command_option.put("udd", new String[] { "-n", "-t", "-p" });
 
@@ -25,8 +28,8 @@ public class Test {
             switch (command[0]) {
             case MyUtil.ADD_PERSON:
                 if (MyUtil.checkCommandLen(command)) {
-                    Person tmp_person = Person.addPerson(command[1], command[2], command[3]);// 如果不合法会在Person类里报错
-                    if (tmp_person != null) {// 如果合法
+                    Person tmp_person = Person.addPerson(command[1], command[2], command[3]);
+                    if (tmp_person != null) {
                         System.out.println(tmp_person.toString());
                     }
                 }

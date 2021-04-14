@@ -88,14 +88,14 @@ public class Person {
         return pattern.matcher(str).matches();
     }
 
+    public boolean checkPWD(String str) {
+        String regex = "^(?!\\d+$)(?![a-zA-Z]+$)[\\x21-\\x7E]{8,18}$";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(str).matches();
+    }
+
     public String toString() {
         return String.format("Name:%s%nSex:%c%nPhone:%s", name, sex, phoneNum);
 
-    }
-    public static void main(String[] args) {
-        String str;
-        str=MyUtil.in.nextLine();
-        Person p=new Person();
-        System.out.println(p.checkPID(str));
     }
 }

@@ -1,7 +1,11 @@
+import java.util.regex.Pattern;
+
 public class Person {
     private String name;
     private char sex;
     private String phoneNum;
+    private String PID;
+    private String PWD;
 
     public void setName(String name) {
         this.name = name;
@@ -78,9 +82,20 @@ public class Person {
         }
     }
 
+    public boolean checkPID(String str) {
+        String regex = "(Cu|Wa|Bo|Co)\\d{5}";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(str).matches();
+    }
+
     public String toString() {
         return String.format("Name:%s%nSex:%c%nPhone:%s", name, sex, phoneNum);
 
     }
-
+    public static void main(String[] args) {
+        String str;
+        str=MyUtil.in.nextLine();
+        Person p=new Person();
+        System.out.println(p.checkPID(str));
+    }
 }

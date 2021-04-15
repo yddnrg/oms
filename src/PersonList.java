@@ -1,25 +1,48 @@
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashMap;
 
 public class PersonList {
-    private List<Person> personList = new ArrayList<Person>();
+    private HashMap<String, Person> personMap = new HashMap<String, Person>();
 
-    public void sudoCommand() {
-        boolean over = false;
-        String op;// 储存单行
+    public HashMap<String, Person> getPersonMap() {
+        return personMap;
+    }
 
-        while (!over) {
-            op = MyUtil.in.nextLine();
-            String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
-            switch (command[0]) {
-            
-            case "SQ":
-                over = true;
-                
+    // 向下转型Person对象并加入map
+    public void newPerson(String name, String sexString, String phoneNum, String PID, String type) {
+        Person person = newPersonWithPID(name, sexString, phoneNum, PID, type);
+        if (person != null) {
+            switch (type) {
+            case MyUtil.SUDO_CUSTOMER:
+                Customer customer = (Customer) person;
+                personMap.put(PID, customer);
+                break;
+            case MyUtil.SUDO_WAITER:
+                Waiter waiter = (Waiter) person;
+                personMap.put(PID, waiter);
+                break;
+            case MyUtil.SUDO_COOK:
+                Cook cook = (Cook) person;
+                personMap.put(PID, cook);
                 break;
             default:
             }
-
         }
+    }
+
+    // 检查PID格式并输出错误，返回如果错误返回null，否则返回一个person对象
+    private Person newPersonWithPID(String name, String sexString, String phoneNum, String PID, String type) {
+        Person person = Person.newSudoPerson(name, sexString, phoneNum);
+        if (person != null) {
+            if (!Person.checkPID(PID)) {
+                System.out.println(type + " " + MyUtil.SUDO_PID_ERROR);
+                person = null;
+            } else if (personMap.containsKey(PID)) {
+                System.out.println(type + " " + MyUtil.SUDO_PID_EXISTS);
+                person = null;
+            } else {
+                person.setPID(PID);
+            }
+        }
+        return person;
     }
 }

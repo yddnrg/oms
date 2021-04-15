@@ -18,7 +18,7 @@ public class Test {
             switch (command[0]) {
             case "np":
                 if (MyUtil.checkMainCommand(command, 0)) {
-                    Person tmp_person = Person.addPerson(command[1], command[2], command[3]);
+                    Person tmp_person = Person.newPerson(command[1], command[2], command[3]);
                     if (tmp_person != null) {
                         System.out.println(tmp_person.toString());
                     }
@@ -71,7 +71,7 @@ public class Test {
             case "SUDO":
                 if (MyUtil.checkMainCommand(command, 0)) {
                     System.out.println(MyUtil.SUDO_IN);
-                    personList.sudoCommand();
+                    SudoCommand.sudoCommand();
                 }
                 break;
 

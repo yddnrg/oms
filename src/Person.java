@@ -78,16 +78,16 @@ public class Person {
     }
 
     // 创建一个person，若数据格式错误则返回null
-    public static Person addPerson(String name, String sexString, String phoneNum) {
+    public static Person newPerson(String name, String sexString, String phoneNum) {
 
-        Person tmp_person = new Person();
+        Person tmpPerson = new Person();
         if (checkSex(sexString) && checkNum(phoneNum)// 合法的条件下检查性别与尾号是否匹配
                 && ((sexString.charAt(0) == 'M' && phoneNum.charAt(10) == '0')
                         || (sexString.charAt(0) == 'F' && phoneNum.charAt(10) == '1'))) {
-            tmp_person.name = name;
-            tmp_person.phoneNum = phoneNum;
-            tmp_person.sex = sexString.charAt(0);
-            return tmp_person;
+            tmpPerson.name = name;
+            tmpPerson.phoneNum = phoneNum;
+            tmpPerson.sex = sexString.charAt(0);
+            return tmpPerson;
         } else {
             if (!checkSex(sexString)) {
                 System.out.println("Sex illegal");
@@ -98,13 +98,31 @@ public class Person {
         }
     }
 
-    public boolean checkPID(String str) {
+    public static Person newSudoPerson(String name, String sexString, String phoneNum) {
+        Person tmpPerson = new Person();
+        if (!checkSex(sexString)) {
+            System.out.println("Sex illegal");
+        } else if (!checkNum(phoneNum)) {
+            System.out.println("Phone number illegal");
+        } else if ((sexString.charAt(0) == 'M' && phoneNum.charAt(10) == '0')
+                || (sexString.charAt(0) == 'F' && phoneNum.charAt(10) == '1')) {
+            System.out.println("Phone number doesn't match sex");
+        } else {
+            tmpPerson.name = name;
+            tmpPerson.phoneNum = phoneNum;
+            tmpPerson.sex = sexString.charAt(0);
+            return tmpPerson;
+        }
+        return null;
+    }
+
+    public static boolean checkPID(String str) {
         String regex = "(Cu|Wa|Bo|Co)\\d{5}";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }
 
-    public boolean checkPWD(String str) {
+    public static boolean checkPWD(String str) {
         String regex = "^(?!\\d+$)(?![a-zA-Z]+$)[\\x21-\\x7E]{8,18}$";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();

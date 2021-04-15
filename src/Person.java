@@ -124,8 +124,22 @@ public class Person {
         }
     }
 
-    public static Person newSudoPerson(String name, String sexString, String phoneNum) {
-        Person tmpPerson = new Person();
+    public static Person newSudoPerson(String name, String sexString, String phoneNum, String type) {
+        Person tmpPerson;
+        switch (type) {
+        case MyUtil.SUDO_CUSTOMER:
+            tmpPerson = new Customer();
+            break;
+        case MyUtil.SUDO_WAITER:
+            tmpPerson = new Waiter();
+            break;
+        case MyUtil.SUDO_COOK:
+            tmpPerson = new Cook();
+            break;
+        default:
+            tmpPerson = new Person();
+            break;
+        }
         if (!checkSex(sexString)) {
             System.out.println("Sex illegal");
         } else if (!checkNum(phoneNum)) {
@@ -142,8 +156,22 @@ public class Person {
         return null;
     }
 
-    public static boolean checkPID(String str) {
-        String regex = "(Cu|Wa|Bo|Co)\\d{5}";
+    public static boolean checkPID(String str, String type) {
+        String regex;
+        switch (type) {
+        case MyUtil.SUDO_CUSTOMER:
+            regex = "(Cu)\\d{5}";
+            break;
+        case MyUtil.SUDO_WAITER:
+            regex = "(Wa)\\d{5}";
+            break;
+        case MyUtil.SUDO_COOK:
+            regex = "(Co)\\d{5}";
+            break;
+        default:
+            regex = "(Cu|Wa|Bo|Co)\\d{5}";
+            break;
+        }
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }

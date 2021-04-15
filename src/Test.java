@@ -70,9 +70,9 @@ public class Test {
 
             case "login":
                 if (MyUtil.checkMainCommand(command, 1)) {
-                    if (command[1].equals("-id")) {
+                    if (command[1].equals("-i")) {
                         personList.loginByID(command[2], command[3]);
-                    } else if (command[1].equals("-key")) {
+                    } else if (command[1].equals("-n")) {
                         personList.loginByName(command[2], command[3]);
                     }
                 }

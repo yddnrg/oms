@@ -13,17 +13,18 @@ public class PersonList {
 
     // 检查PID格式并输出错误，返回如果错误返回null，否则返回一个person对象
     private Person newPersonWithPID(String name, String sexString, String phoneNum, String PID, String type) {
-        Person person = Person.newSudoPerson(name, sexString, phoneNum);
+        Person person = Person.newSudoPerson(name, sexString, phoneNum, type);
         if (person != null) {
-            if (!Person.checkPID(PID)) {
+            if (!person.checkPID(PID, type)) {
                 System.out.println(type + " " + MyUtil.SUDO_PID_ERROR);
                 person = null;
             } else if (personMap.containsKey(PID)) {
                 System.out.println(type + " " + MyUtil.SUDO_PID_EXISTS);
                 person = null;
-            } else if(!checkRepeat(personMap, person)){
+            } else if (!checkRepeat(personMap, person)) {
                 System.out.println("重复助教没给");
-            }else{
+                person = null;
+            } else {
                 person.setPID(PID);
             }
         }
@@ -44,27 +45,13 @@ public class PersonList {
     public void newPerson(String name, String sexString, String phoneNum, String PID, String type) {
         Person person = newPersonWithPID(name, sexString, phoneNum, PID, type);
         if (person != null) {
-            switch (type) {
-            case MyUtil.SUDO_CUSTOMER:
-                Customer customer = (Customer) person;
-                personMap.put(PID, (Person)customer);
-                break;
-            case MyUtil.SUDO_WAITER:
-                Waiter waiter = (Waiter) person;
-                personMap.put(PID, waiter);
-                break;
-            case MyUtil.SUDO_COOK:
-                Cook cook = (Cook) person;
-                personMap.put(PID, cook);
-                break;
-            default:
-            }
+            personMap.put(PID, person);
             System.out.println("Add new " + type.toLowerCase() + " success");
         }
     }
 
     public void deletePerson(String PID, String type) {
-        if (!Person.checkPID(PID)) {
+        if (!Person.checkPID(PID, type)) {
             System.out.println(type + " " + MyUtil.SUDO_PID_ERROR);
         } else if (!personMap.containsKey(PID)) {
             System.out.println("D-" + type + " PID doesn't exist");
@@ -96,7 +83,7 @@ public class PersonList {
 
     public void loginByID(String PID, String PWD) {
         Person person;
-        if (!Person.checkPID(PID)) {
+        if (!Person.checkPID(PID, "all")) {
             System.out.println(MyUtil.SUDO_PID_ERROR);
         } else if (!personMap.containsKey(PID)) {
             System.out.println("Pid not exsit");

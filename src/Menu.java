@@ -123,7 +123,7 @@ public class Menu {
         printForDishByPage(all, true, nStr, mStr);
     }
 
-    //不按页输出List,all用来判断当list为空时的输出语句
+    // 不按页输出List,all用来判断当list为空时的输出语句
     public static void printDishList(List<Dish> dishList, boolean all) {
         if (dishList.isEmpty()) {
             System.out.println(all ? MyUtil.EMPTY : MyUtil.NO_DISH);
@@ -135,7 +135,7 @@ public class Menu {
 
     }
 
-    //按页输出list
+    // 按页输出list
     public static void printForDishByPage(List<Dish> dishList, boolean all, String nStr, String mStr) {
         int tot_page = 0, last_page = 0, now_left = 0, now_right = 0, now_page = 0;
         if (dishList.isEmpty()) {
@@ -161,7 +161,7 @@ public class Menu {
         }
     }
 
-    //内嵌环境
+    // 内嵌环境
     public static void innerDishPrintCommand(List<Dish> dishList, int now_page, int last_page, int tot_page,
             int page_num) {
         boolean over = false;

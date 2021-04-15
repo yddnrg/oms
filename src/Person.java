@@ -5,7 +5,7 @@ public class Person {
     private char sex;
     private String phoneNum;
     private String PID;
-    private String PWD;
+    private String PWD = "oms1921";
 
     public void setName(String name) {
         this.name = name;
@@ -19,12 +19,28 @@ public class Person {
         this.phoneNum = phoneNum;
     }
 
+    public void setPID(String pID) {
+        PID = pID;
+    }
+
+    public void setPWD(String pWD) {
+        PWD = pWD;
+    }
+
     public String getName() {
         return name;
     }
 
     public char getSex() {
         return sex;
+    }
+
+    public String getPID() {
+        return PID;
+    }
+
+    public String getPWD() {
+        return PWD;
     }
 
     public String getPhoneNum() {

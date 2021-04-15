@@ -5,17 +5,6 @@ import java.util.Scanner;
 import java.util.regex.Pattern;
 
 public class MyUtil {
-    // 指令
-    public static final String QUIT = "QUIT";
-    public static final String ADD_PERSON = "np";
-    public static final String ADD_DISH = "nd";
-    public static final String CHANGE_DISH = "udd";
-    public static final String FIND_DISH = "gd";
-    public static final String PRINT_MENU = "pm";
-
-    // 选项
-    public static final String BY_ID = "-id";
-    public static final String BY_KEY = "-key";
 
     // 指令对应的选项个数map以及指令对应的选项格式map
     public static HashMap<String, Integer[]> command_len = new HashMap<String, Integer[]>();
@@ -38,9 +27,27 @@ public class MyUtil {
     public static final String INNER_FIRST_PAGE = "This is the first page";
     public static final String INNER_LAST_PAGE = "This is the last page";
     public static final String INNER_HELP = "n-next page,l-last page,f-first page,q-quit";
+    public static final String SUDO_IN = "Enter sudo mode";
 
     // 通用scanner
     public static Scanner in = new Scanner(System.in);
+
+    // 初始化指令与数量选项对应关系
+    public static void init() {
+        // 添加指令及其可能的参数数量
+        MyUtil.command_len.put("np", new Integer[] { 4 });
+        MyUtil.command_len.put("QUIT", new Integer[] { 1 });
+        MyUtil.command_len.put("nd", new Integer[] { 5 });
+        MyUtil.command_len.put("udd", new Integer[] { 4 });
+        MyUtil.command_len.put("gd", new Integer[] { 3, 5 });
+        MyUtil.command_len.put("pm", new Integer[] { 1, 3 });
+        MyUtil.command_len.put("QUIT", new Integer[] { 1 });
+        MyUtil.command_len.put("SUDO", new Integer[] { 1 });
+
+        // 添加指令及其选项
+        MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
+        MyUtil.command_option.put("udd", new String[] { "-n", "-t", "-p" });
+    }
 
     // 输入当前行，判断参数数量是否合理，合理则返回true否则返回false
     public static boolean checkCommandLen(String[] command) {
@@ -49,12 +56,14 @@ public class MyUtil {
                 return true;
             }
         }
-        System.out.println(ERROR_COUNT);
         return false;
     }
 
     // 输入当前行和该指令的选项位置，判断选项格式是否合理，合理则返回true否则返回false
     public static boolean checkCommandOption(String[] command, int place) {
+        if (place == 0) {
+            return true;
+        }
         if (command.length > place) {
             for (String op : command_option.get(command[0])) {
                 if (command[place].equals(op)) {
@@ -62,9 +71,19 @@ public class MyUtil {
                 }
             }
         }
-
-        System.out.println(NO_COMMAND);
         return false;
+    }
+
+    public static boolean checkMainCommand(String[] command, int place) {
+        if (!MyUtil.checkCommandOption(command, place)) {
+            System.out.println(MyUtil.NO_COMMAND);
+            return false;
+        } else if (!MyUtil.checkCommandLen(command)) {
+            System.out.println(MyUtil.ERROR_COUNT);
+            return false;
+        } else {
+            return true;
+        }
     }
 
     // 检查字符串是否为int

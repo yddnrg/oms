@@ -1,11 +1,12 @@
+
 import java.util.regex.Pattern;
 
 public class Person {
-    private String name;
-    private char sex;
-    private String phoneNum;
-    private String PID;
-    private String PWD = "oms1921";
+    protected String name;
+    protected char sex;
+    protected String phoneNum;
+    protected String PID;
+    protected String PWD = "oms1921";
 
     public void setName(String name) {
         this.name = name;
@@ -47,6 +48,23 @@ public class Person {
         return phoneNum;
     }
 
+    public void changePWD(String newPWD, String confirmNewPWD) {
+        if (!checkPWD(newPWD)) {
+            System.out.println("New password illegal");
+        } else if (!newPWD.equals(confirmNewPWD)) {
+            System.out.println("Not match");
+        } else {
+            this.setPWD(newPWD);
+            System.out.println("Change password success");
+        }
+    }
+
+    public void thisInfo() {
+        System.out.println("[info]\n" + "| name:\t" + name + "\n" + "| Sex:\t" + sex + "\n" + "| Pho:\t" + phoneNum
+                + "\n" + "| PID:\t" + PID + "\n" + "| Pwd:\t" + PWD + "\n" + "| Type:\t" + this.getClass().getName());
+
+    }
+
     public static boolean checkSex(String sexString) {
         if (sexString.length() != 1)
             return false;
@@ -77,6 +95,14 @@ public class Person {
 
     }
 
+    public static boolean checkName(String name) {
+
+        String regex = "[0-9a-zA-Z]+";
+        Pattern pattern = Pattern.compile(regex);
+        return pattern.matcher(name).matches();
+
+    }
+
     // 创建一个person，若数据格式错误则返回null
     public static Person newPerson(String name, String sexString, String phoneNum) {
 
@@ -104,8 +130,8 @@ public class Person {
             System.out.println("Sex illegal");
         } else if (!checkNum(phoneNum)) {
             System.out.println("Phone number illegal");
-        } else if ((sexString.charAt(0) == 'M' && phoneNum.charAt(10) == '0')
-                || (sexString.charAt(0) == 'F' && phoneNum.charAt(10) == '1')) {
+        } else if ((sexString.charAt(0) == 'M' && phoneNum.charAt(10) == '1')
+                || (sexString.charAt(0) == 'F' && phoneNum.charAt(10) == '0')) {
             System.out.println("Phone number doesn't match sex");
         } else {
             tmpPerson.name = name;

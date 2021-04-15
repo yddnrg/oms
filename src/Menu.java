@@ -11,6 +11,7 @@ public class Menu {
     Menu() {
 
     }
+
     public HashMap<String, Dish> getIdmenu() {
         return idmenu;
     }

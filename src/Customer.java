@@ -8,4 +8,8 @@ public class Customer extends Person {
     private List<Dish> orderList = new ArrayList<Dish>();
     private List<Dish> noServeList = new ArrayList<Dish>();
 
+    @Override
+    public String toString() {
+        return String.format("PID:%s,Name:%s,Sex:%c,Phone:%s,PWD:%s", PID, name, sex, phoneNum, PWD);
+    }
 }

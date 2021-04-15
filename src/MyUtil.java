@@ -20,6 +20,7 @@ public class MyUtil {
     public static final String CHANG_DISH_ERROR = "Change dish illegal";
     public static final String EMPTY = "Empty Menu";
     public static final String ERROR_ID = "Did input illegal";
+    // inner
     public static final String ERROR_PAGE = "Page slice method's params input illegal";
     public static final String INNER_QUIT = "Exit page check mode";
     public static final String INNER_NO_COMMAND = "Call inner method illegal";
@@ -27,6 +28,7 @@ public class MyUtil {
     public static final String INNER_FIRST_PAGE = "This is the first page";
     public static final String INNER_LAST_PAGE = "This is the last page";
     public static final String INNER_HELP = "n-next page,l-last page,f-first page,q-quit";
+    // sudo
     public static final String SUDO_IN = "Enter sudo mode";
     public static final String SUDO_NO_COMMAND = "Call sudo method illegal";
     public static final String SUDO_QUIT = "Quit sudo mode";
@@ -35,6 +37,11 @@ public class MyUtil {
     public static final String SUDO_CUSTOMER = "Customer";
     public static final String SUDO_WAITER = "Waiter";
     public static final String SUDO_COOK = "Cook";
+    public static final String SUDO_EMPTY = "Empty person list";
+    public static final String SUDO_PWD_UNMATCHED = "Password not match";
+    public static final String SUDO_LOGIN_SUCCESS = "Login success";
+    // login
+    public static final String LOGIN_LOGOUT = "Logout success";
 
     // 通用scanner
     public static Scanner in = new Scanner(System.in);
@@ -50,6 +57,7 @@ public class MyUtil {
         MyUtil.command_len.put("pm", new Integer[] { 1, 3 });
         MyUtil.command_len.put("QUIT", new Integer[] { 1 });
         MyUtil.command_len.put("SUDO", new Integer[] { 1 });
+        MyUtil.command_len.put("login", new Integer[] { 4 });
         MyUtil.command_len.put("sncu", new Integer[] { 5 });
         MyUtil.command_len.put("snwa", new Integer[] { 5 });
         MyUtil.command_len.put("snco", new Integer[] { 5 });
@@ -58,10 +66,14 @@ public class MyUtil {
         MyUtil.command_len.put("dco", new Integer[] { 2 });
         MyUtil.command_len.put("pp", new Integer[] { 1 });
         MyUtil.command_len.put("SQ", new Integer[] { 1 });
+        MyUtil.command_len.put("chpwd", new Integer[] { 3 });
+        MyUtil.command_len.put("myinfo", new Integer[] { 1 });
+        MyUtil.command_len.put("back", new Integer[] { 1 });
 
         // 添加指令及其选项
         MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
         MyUtil.command_option.put("udd", new String[] { "-n", "-t", "-p" });
+        MyUtil.command_option.put("login", new String[] { "-n", "-i" });
     }
 
     // 输入当前行，判断参数数量是否合理，合理则返回true否则返回false
@@ -101,21 +113,24 @@ public class MyUtil {
         }
     }
 
-    public static boolean checkInnerCommand(String[] command) {
-        if (!MyUtil.checkCommandLen(command)) {
-            System.out.println(MyUtil.INNER_NO_COMMAND);
-            return false;
-        } else {
-            return true;
-        }
-    }
-
     public static boolean checkSudoCommand(String[] command, int place) {
         if (!MyUtil.checkCommandOption(command, place)) {
             System.out.println(MyUtil.SUDO_NO_COMMAND);
             return false;
         } else if (!MyUtil.checkCommandLen(command)) {
             System.out.println(MyUtil.ERROR_COUNT);
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    public static boolean checkLoginCommand(String[] command, int place) {
+        if (!MyUtil.checkCommandOption(command, place)) {
+            System.out.println("助教没给");
+            return false;
+        } else if (!MyUtil.checkCommandLen(command)) {
+            System.out.println("助教没给");
             return false;
         } else {
             return true;
@@ -164,6 +179,12 @@ public class MyUtil {
         }
     }
 
+    public static void printComparedPersonList(List<Person> personList, int left, int right) {
+        for (int i = left; i < right; i++) {
+            System.out.println((i + 1) + ". " + personList.get(i).toString());
+        }
+    }
+
     // 输入DishList，当前页码，最终页剩余菜品个数，总页数，每页菜品个数。按页码进行输出
     public static void printPageDishList(List<Dish> dishList, int now_page, int last_page, int tot_page, int page_num) {
         int left = (now_page - 1) * page_num;
@@ -185,6 +206,23 @@ public class MyUtil {
             }
         }
         return found;
+    }
+
+    public static Person containName(HashMap<String, Person> personMap, String name) {
+        for (String PID : personMap.keySet()) {
+            if (personMap.get(PID).getName().equals(name)) {
+                return personMap.get(PID);
+            }
+        }
+        return null;
+    }
+    public static Person containPhone(HashMap<String, Person> personMap, String phone) {
+        for (String PID : personMap.keySet()) {
+            if (personMap.get(PID).getPhoneNum().equals(phone)) {
+                return personMap.get(PID);
+            }
+        }
+        return null;
     }
 
     // 判断新菜品名字是否重复

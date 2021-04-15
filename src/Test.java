@@ -61,17 +61,27 @@ public class Test {
                 }
                 break;
 
-            case "QUIT":
-                if (MyUtil.checkMainCommand(command, 0)) {
-                    System.out.println(MyUtil.BYE);
-                    over = true;
-                }
-                break;
-
             case "SUDO":
                 if (MyUtil.checkMainCommand(command, 0)) {
                     System.out.println(MyUtil.SUDO_IN);
-                    SudoCommand.sudoCommand();
+                    SudoCommand.sudoCommand(personList);
+                }
+                break;
+
+            case "login":
+                if (MyUtil.checkMainCommand(command, 1)) {
+                    if (command[1].equals("-id")) {
+                        personList.loginByID(command[2], command[3]);
+                    } else if (command[1].equals("-key")) {
+                        personList.loginByName(command[2], command[3]);
+                    }
+                }
+                break;
+
+            case "QUIT":
+                if (MyUtil.checkMainCommand(command, 0)) {
+                    System.out.println(MyUtil.BYE);
+                    System.exit(0);
                 }
                 break;
 
@@ -80,6 +90,5 @@ public class Test {
                 break;
             }
         }
-        System.exit(0);
     }
 }

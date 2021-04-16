@@ -66,7 +66,7 @@ public class MyUtil {
         MyUtil.command_len.put("dco", new Integer[] { 2 });
         MyUtil.command_len.put("pp", new Integer[] { 1 });
         MyUtil.command_len.put("SQ", new Integer[] { 1 });
-        MyUtil.command_len.put("chpwd", new Integer[] { 3 });
+        MyUtil.command_len.put("chgpw", new Integer[] { 3 });
         MyUtil.command_len.put("myinfo", new Integer[] { 1 });
         MyUtil.command_len.put("back", new Integer[] { 1 });
 

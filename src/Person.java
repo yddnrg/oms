@@ -168,6 +168,9 @@ public class Person {
         case MyUtil.SUDO_COOK:
             regex = "(Co)\\d{5}";
             break;
+        case "all":
+            regex = "(Cu|Wa|Bo|Co)\\d{5}";
+            break;
         default:
             regex = "(Cu|Wa|Bo|Co)\\d{5}";
             break;

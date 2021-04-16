@@ -12,7 +12,7 @@ public class PersonList {
     }
 
     // 检查PID格式并输出错误，返回如果错误返回null，否则返回一个person对象
-    private Person newPersonWithPID(String name, String sexString, String phoneNum, String PID, String type) {
+    public Person newPerson(String name, String sexString, String phoneNum, String PID, String type) {
         Person person = Person.newSudoPerson(name, sexString, phoneNum, type);
         if (person != null) {
             if (!person.checkPID(PID, type)) {
@@ -26,6 +26,8 @@ public class PersonList {
                 person = null;
             } else {
                 person.setPID(PID);
+                personMap.put(PID, person);
+                System.out.println("Add new " + type.toLowerCase() + " success");
             }
         }
         return person;
@@ -39,15 +41,6 @@ public class PersonList {
             }
         }
         return true;
-    }
-
-    // 向下转型Person对象并加入map
-    public void newPerson(String name, String sexString, String phoneNum, String PID, String type) {
-        Person person = newPersonWithPID(name, sexString, phoneNum, PID, type);
-        if (person != null) {
-            personMap.put(PID, person);
-            System.out.println("Add new " + type.toLowerCase() + " success");
-        }
     }
 
     public void deletePerson(String PID, String type) {
@@ -123,7 +116,7 @@ class PersonComparator implements Comparator<Person> {
         // TODO Auto-generated method stub
         if (p1 instanceof Customer && (p2 instanceof Waiter || p2 instanceof Cook)) {
             return -1;
-        } else if (p2 instanceof Waiter && p2 instanceof Cook) {
+        } else if (p1 instanceof Waiter && p2 instanceof Cook) {
             return -1;
         } else if (p1.getClass().equals(p2.getClass())) {
             return p1.getPID().compareTo(p2.getPID()) > 0 ? 1 : -1;

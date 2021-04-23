@@ -6,7 +6,7 @@ public class Person {
     protected char sex;
     protected String phoneNum;
     protected String PID;
-    protected String PWD = "oms1921";
+    protected String PWD = "oms1921SE";
 
     public void setName(String name) {
         this.name = name;
@@ -156,24 +156,24 @@ public class Person {
         return null;
     }
 
-    public static boolean checkPID(String str, String type) {
+    public boolean checkPID(String str,String type) {
         String regex;
-        switch (type) {
-        case MyUtil.SUDO_CUSTOMER:
-            regex = "(Cu)\\d{5}";
-            break;
-        case MyUtil.SUDO_WAITER:
-            regex = "(Wa)\\d{5}";
-            break;
-        case MyUtil.SUDO_COOK:
-            regex = "(Co)\\d{5}";
-            break;
-        case "all":
-            regex = "(Cu|Wa|Bo|Co)\\d{5}";
-            break;
-        default:
-            regex = "(Cu|Wa|Bo|Co)\\d{5}";
-            break;
+        switch (type){
+            case MyUtil.SUDO_CUSTOMER:
+                regex = "(Cu)\\d{5}";
+                break;
+            case MyUtil.SUDO_COOK:
+                regex = "(Co)\\d{5}";
+                break;
+            case MyUtil.SUDO_WAITER:
+                regex = "(Wa)\\d{5}";
+                break;
+            case "ALL":
+                regex = "(Cu|Wa|Bo|Co)\\d{5}";
+                break;
+            default:
+                regex = "(Cu|Wa|Bo|Co)\\d{5}";
+                break;
         }
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();

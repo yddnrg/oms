@@ -6,6 +6,7 @@ import java.util.List;
 
 public class PersonList {
     private HashMap<String, Person> personMap = new HashMap<String, Person>();
+    private static Person personForFunc = new Person();
 
     public HashMap<String, Person> getPersonMap() {
         return personMap;
@@ -21,8 +22,8 @@ public class PersonList {
             } else if (personMap.containsKey(PID)) {
                 System.out.println(type + " " + MyUtil.SUDO_PID_EXISTS);
                 person = null;
-            } else if (!checkRepeat(personMap, person)) {
-                System.out.println("重复助教没给");
+            } else if (MyUtil.containPhone(personMap, person.getPhoneNum()) != null) {
+                System.out.println("Phone number doesn't match sex");
                 person = null;
             } else {
                 person.setPID(PID);
@@ -33,19 +34,9 @@ public class PersonList {
         return person;
     }
 
-    public static boolean checkRepeat(HashMap<String, Person> personMap, Person person) {
-        for (String PID : personMap.keySet()) {
-            if (MyUtil.containName(personMap, person.getName()) != null
-                    || MyUtil.containPhone(personMap, person.getPhoneNum()) != null) {
-                return false;
-            }
-        }
-        return true;
-    }
-
     public void deletePerson(String PID, String type) {
-        if (!Person.checkPID(PID, type)) {
-            System.out.println(type + " " + MyUtil.SUDO_PID_ERROR);
+        if (!personForFunc.checkPID(PID, type)) {
+            System.out.println("D-" + type + " " + MyUtil.SUDO_PID_ERROR);
         } else if (!personMap.containsKey(PID)) {
             System.out.println("D-" + type + " PID doesn't exist");
         } else {
@@ -65,7 +56,7 @@ public class PersonList {
 
     public void printPersonList(List<Person> personList, boolean all) {
         if (personList.isEmpty()) {
-            System.out.println(all ? MyUtil.SUDO_EMPTY : MyUtil.NO_DISH);
+            System.out.println(all ? MyUtil.SUDO_EMPTY : "no output");
         } else {
             Comparator cmp = new PersonComparator();
             Collections.sort(personList, cmp);
@@ -76,10 +67,10 @@ public class PersonList {
 
     public void loginByID(String PID, String PWD) {
         Person person;
-        if (!Person.checkPID(PID, "all")) {
+        if (!personForFunc.checkPID(PID, "ALL")) {
             System.out.println(MyUtil.SUDO_PID_ERROR);
         } else if (!personMap.containsKey(PID)) {
-            System.out.println("Pid not exsit");
+            System.out.println("Pid not exist");
         } else {
             person = personMap.get(PID);
             if (PWD.equals(person.getPWD())) {
@@ -96,7 +87,7 @@ public class PersonList {
         if (!Person.checkName(name)) {
             System.out.println("Pname illegal");
         } else if (MyUtil.containName(personMap, name) == null) {
-            System.out.println("Pname not exsit");
+            System.out.println("Pname not exist");
         } else {
             person = MyUtil.containName(personMap, name);
             if (PWD.equals(person.getPWD())) {

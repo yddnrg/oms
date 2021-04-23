@@ -23,15 +23,29 @@ public class LoginCommand {
                     over = true;
                 }
                 break;
-
             case "QUIT":
                 if (MyUtil.checkLoginCommand(command, 0)) {
                     System.out.println(MyUtil.BYE);
                     System.exit(0);
                 }
                 break;
+            case "rc":
+                if (MyUtil.checkLoginCommand(command, 0)) {
+                    ((Customer) person).recharge(command[1]);
+                }
+                break;
+            case "gb":
+                if (MyUtil.checkLoginCommand(command, 0)) {
+                    System.out.println(((Customer)person).getBalance());
+                }
+                break;
+            case "aplVIP":
+                if (MyUtil.checkLoginCommand(command, 0)) {
+                    ((Customer) person).toVip();
+                }
+                break;
             default:
-                System.out.println("助教没给");
+                System.out.println(MyUtil.NO_COMMAND);
                 break;
             }
         }

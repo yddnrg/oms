@@ -42,7 +42,7 @@ public class MyUtil {
     public static final String SUDO_LOGIN_SUCCESS = "Login success";
     // login
     public static final String LOGIN_LOGOUT = "Logout success";
-
+    public static final String CUSTOMER_RECHARGE_ERROR = "Recharge input illegal";
     // 通用scanner
     public static Scanner in = new Scanner(System.in);
 
@@ -69,6 +69,10 @@ public class MyUtil {
         MyUtil.command_len.put("chgpw", new Integer[] { 3 });
         MyUtil.command_len.put("myinfo", new Integer[] { 1 });
         MyUtil.command_len.put("back", new Integer[] { 1 });
+        MyUtil.command_len.put("rc", new Integer[] { 2 });
+        MyUtil.command_len.put("gb", new Integer[] { 1 });
+        MyUtil.command_len.put("aplVIP", new Integer[] { 1 });
+
 
         // 添加指令及其选项
         MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
@@ -126,15 +130,7 @@ public class MyUtil {
     }
 
     public static boolean checkLoginCommand(String[] command, int place) {
-        if (!MyUtil.checkCommandOption(command, place)) {
-            System.out.println("助教没给");
-            return false;
-        } else if (!MyUtil.checkCommandLen(command)) {
-            System.out.println("助教没给");
-            return false;
-        } else {
-            return true;
-        }
+        return checkMainCommand(command, place);
     }
 
     // 检查字符串是否为int
@@ -157,6 +153,7 @@ public class MyUtil {
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }
+    
 
     // 检查字符串str是否包含key字串，不区分大小写
     public static boolean containKey(String str, String key) {
@@ -181,7 +178,7 @@ public class MyUtil {
 
     public static void printComparedPersonList(List<Person> personList, int left, int right) {
         for (int i = left; i < right; i++) {
-            System.out.println((i + 1) + ". " + personList.get(i).toString());
+            System.out.println((i + 1) + "." + personList.get(i).toString());
         }
     }
 

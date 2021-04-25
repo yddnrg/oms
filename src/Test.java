@@ -1,57 +1,47 @@
-import java.util.Scanner;
 
 public class Test {
 
     public static void main(String[] args) {
-
         Menu menu = new Menu();
+        PersonList personList = new PersonList();
+
         boolean over = false;
         String op;// 储存单行
 
-        // 添加指令及其可能的参数数量 
-        MyUtil.command_len.put("np", new Integer[] { 4 });
-        MyUtil.command_len.put("QUIT", new Integer[] { 1 });
-        MyUtil.command_len.put("nd", new Integer[] { 5 });
-        MyUtil.command_len.put("udd", new Integer[] { 4 });
-        MyUtil.command_len.put("gd", new Integer[] { 3, 5 });
-        MyUtil.command_len.put("pm", new Integer[] { 1, 3 });
-        MyUtil.command_len.put("QUIT", new Integer[] { 1 });
-
-        // 添加指令及其选项
-        MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
-        MyUtil.command_option.put("udd", new String[] { "-n", "-t", "-p" });
+        // 初始化指令与数量选项对应关系
+        MyUtil.init();
 
         while (!over) {
             op = MyUtil.in.nextLine();
             String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
 
             switch (command[0]) {
-            case MyUtil.ADD_PERSON:
-                if (MyUtil.checkCommandLen(command)) {
-                    Person tmp_person = Person.addPerson(command[1], command[2], command[3]);
+            case "np":
+                if (MyUtil.checkMainCommand(command, 0)) {
+                    Person tmp_person = Person.newPerson(command[1], command[2], command[3]);
                     if (tmp_person != null) {
                         System.out.println(tmp_person.toString());
                     }
                 }
                 break;
 
-            case MyUtil.ADD_DISH:
-                if (MyUtil.checkCommandLen(command)) {
+            case "nd":
+                if (MyUtil.checkMainCommand(command, 0)) {
                     menu.addDish(command[1], command[2], command[3], command[4]);
                 }
                 break;
 
-            case MyUtil.CHANGE_DISH:
-                if (MyUtil.checkCommandOption(command, 1) && MyUtil.checkCommandLen(command)) {
+            case "udd":
+                if (MyUtil.checkMainCommand(command, 1)) {
                     menu.changeDish(command[1], command[2], command[3]);
                 }
                 break;
 
-            case MyUtil.FIND_DISH:
-                if (MyUtil.checkCommandOption(command, 1) && MyUtil.checkCommandLen(command)) {
-                    if (command[1].equals(MyUtil.BY_ID)) {
+            case "gd":
+                if (MyUtil.checkMainCommand(command, 1)) {
+                    if (command[1].equals("-id")) {
                         menu.searchDishByID(command[2]);
-                    } else if (command[1].equals(MyUtil.BY_KEY)) {
+                    } else if (command[1].equals("-key")) {
                         if (command.length == 3) {
                             menu.searchDishByKey(command[2]);
                         } else if (command.length == 5) {
@@ -61,8 +51,8 @@ public class Test {
                 }
                 break;
 
-            case MyUtil.PRINT_MENU:
-                if (MyUtil.checkCommandLen(command)) {
+            case "pm":
+                if (MyUtil.checkMainCommand(command, 0)) {
                     if (command.length == 1) {
                         menu.printAll();
                     } else if (command.length == 3) {
@@ -71,12 +61,28 @@ public class Test {
                 }
                 break;
 
-            case MyUtil.QUIT:
-                if (MyUtil.checkCommandLen(command)) {
-                    System.out.println(MyUtil.BYE);
-                    over = true;
+            case "SUDO":
+                if (MyUtil.checkMainCommand(command, 0)) {
+                    System.out.println(MyUtil.SUDO_IN);
+                    SudoCommand.sudoCommand(personList);
                 }
+                break;
 
+            case "login":
+                if (MyUtil.checkMainCommand(command, 1)) {
+                    if (command[1].equals("-i")) {
+                        personList.loginByID(command[2], command[3]);
+                    } else if (command[1].equals("-n")) {
+                        personList.loginByName(command[2], command[3]);
+                    }
+                }
+                break;
+
+            case "QUIT":
+                if (MyUtil.checkMainCommand(command, 0)) {
+                    System.out.println(MyUtil.BYE);
+                    System.exit(0);
+                }
                 break;
 
             default:
@@ -84,6 +90,5 @@ public class Test {
                 break;
             }
         }
-        System.exit(0);
     }
 }

@@ -23,7 +23,7 @@ public class PersonList {
                 System.out.println(type + " " + MyUtil.SUDO_PID_EXISTS);
                 person = null;
             } else if (MyUtil.containPhone(personMap, person.getPhoneNum()) != null) {
-                System.out.println("Phone number doesn't match sex");
+                System.out.println("Phone number exists");
                 person = null;
             } else {
                 person.setPID(PID);

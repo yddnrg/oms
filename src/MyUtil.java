@@ -9,6 +9,7 @@ public class MyUtil {
     // 指令对应的选项个数map以及指令对应的选项格式map
     public static HashMap<String, Integer[]> command_len = new HashMap<String, Integer[]>();
     public static HashMap<String, String[]> command_option = new HashMap<String, String[]>();
+    public static HashMap<String, String[]> person_option = new HashMap<String, String[]>();
 
     // 输出
     public static final String ERROR_COUNT = "Params' count illegal";
@@ -73,11 +74,16 @@ public class MyUtil {
         MyUtil.command_len.put("gb", new Integer[] { 1 });
         MyUtil.command_len.put("aplVIP", new Integer[] { 1 });
 
-
         // 添加指令及其选项
         MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
         MyUtil.command_option.put("udd", new String[] { "-n", "-t", "-p" });
         MyUtil.command_option.put("login", new String[] { "-n", "-i" });
+
+        //
+        MyUtil.person_option.put(SUDO_CUSTOMER, new String[] { "rc", "gb", "aplVIP" });
+        MyUtil.person_option.put(SUDO_WAITER, new String[] {});
+        MyUtil.person_option.put(SUDO_COOK, new String[] {});
+
     }
 
     // 输入当前行，判断参数数量是否合理，合理则返回true否则返回false
@@ -129,8 +135,14 @@ public class MyUtil {
         }
     }
 
-    public static boolean checkLoginCommand(String[] command, int place) {
-        return checkMainCommand(command, place);
+    public static boolean checkLoginCommand(Person person, String[] command, int place) {
+        for (String op : person_option.get(person.getClass().getName())) {
+            if (op.equals(command[0])) {
+                return checkMainCommand(command, place);
+            }
+        }
+        System.out.println(MyUtil.NO_COMMAND);
+        return false;
     }
 
     // 检查字符串是否为int
@@ -153,7 +165,6 @@ public class MyUtil {
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }
-    
 
     // 检查字符串str是否包含key字串，不区分大小写
     public static boolean containKey(String str, String key) {
@@ -213,6 +224,7 @@ public class MyUtil {
         }
         return null;
     }
+
     public static Person containPhone(HashMap<String, Person> personMap, String phone) {
         for (String PID : personMap.keySet()) {
             if (personMap.get(PID).getPhoneNum().equals(phone)) {

@@ -180,7 +180,7 @@ public class Person {
     }
 
     public static boolean checkPWD(String str) {
-        String regex = "^(?!\\d+$)(?![a-zA-Z]+$)[\\x21-\\x7E]{8,18}$";
+        String regex = "(?=.*([a-zA-Z].*))(?=.*[0-9].*)[\\x21-\\x7E]{8,18}$";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }

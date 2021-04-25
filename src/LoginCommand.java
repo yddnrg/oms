@@ -8,39 +8,39 @@ public class LoginCommand {
             String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
             switch (command[0]) {
             case "chgpw":
-                if (MyUtil.checkLoginCommand(command, 0)) {
+                if (MyUtil.checkMainCommand(command, 0)) {
                     person.changePWD(command[1], command[2]);
                 }
                 break;
             case "myinfo":
-                if (MyUtil.checkLoginCommand(command, 0)) {
+                if (MyUtil.checkMainCommand(command, 0)) {
                     person.thisInfo();
                 }
                 break;
             case "back":
-                if (MyUtil.checkLoginCommand(command, 0)) {
+                if (MyUtil.checkMainCommand(command, 0)) {
                     System.out.println(MyUtil.LOGIN_LOGOUT);
                     over = true;
                 }
                 break;
             case "QUIT":
-                if (MyUtil.checkLoginCommand(command, 0)) {
+                if (MyUtil.checkMainCommand(command, 0)) {
                     System.out.println(MyUtil.BYE);
                     System.exit(0);
                 }
                 break;
             case "rc":
-                if (MyUtil.checkLoginCommand(command, 0)) {
+                if (MyUtil.checkLoginCommand(person, command, 0)) {
                     ((Customer) person).recharge(command[1]);
                 }
                 break;
             case "gb":
-                if (MyUtil.checkLoginCommand(command, 0)) {
-                    System.out.println(((Customer)person).getBalance());
+                if (MyUtil.checkLoginCommand(person, command, 0)) {
+                    System.out.println("Balance: " + ((Customer) person).getBalance());
                 }
                 break;
             case "aplVIP":
-                if (MyUtil.checkLoginCommand(command, 0)) {
+                if (MyUtil.checkLoginCommand(person, command, 0)) {
                     ((Customer) person).toVip();
                 }
                 break;

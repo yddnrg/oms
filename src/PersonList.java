@@ -6,7 +6,6 @@ import java.util.List;
 
 public class PersonList {
     private HashMap<String, Person> personMap = new HashMap<String, Person>();
-    private static Person personForFunc = new Person();
 
     public HashMap<String, Person> getPersonMap() {
         return personMap;
@@ -16,7 +15,7 @@ public class PersonList {
     public Person newPerson(String name, String sexString, String phoneNum, String PID, String type) {
         Person person = Person.newSudoPerson(name, sexString, phoneNum, type);
         if (person != null) {
-            if (!person.checkPID(PID, type)) {
+            if (!person.checkThisPID(PID)) {
                 System.out.println(type + " " + MyUtil.SUDO_PID_ERROR);
                 person = null;
             } else if (personMap.containsKey(PID)) {
@@ -35,7 +34,7 @@ public class PersonList {
     }
 
     public void deletePerson(String PID, String type) {
-        if (!personForFunc.checkPID(PID, type)) {
+        if (!Person.checkPersonPID(PID, type)) {
             System.out.println("D-" + type + " " + MyUtil.SUDO_PID_ERROR);
         } else if (!personMap.containsKey(PID)) {
             System.out.println("D-" + type + " PID doesn't exist");
@@ -67,7 +66,7 @@ public class PersonList {
 
     public void loginByID(String PID, String PWD) {
         Person person;
-        if (!personForFunc.checkPID(PID, "ALL")) {
+        if (!Person.checkPersonPID(PID, "ALL")) {
             System.out.println(MyUtil.SUDO_PID_ERROR);
         } else if (!personMap.containsKey(PID)) {
             System.out.println("Pid not exist");
@@ -75,7 +74,7 @@ public class PersonList {
             person = personMap.get(PID);
             if (PWD.equals(person.getPWD())) {
                 System.out.println(MyUtil.SUDO_LOGIN_SUCCESS);
-                LoginCommand.loginCommand(person);
+                person.thisAct();
             } else {
                 System.out.println(MyUtil.SUDO_PWD_UNMATCHED);
             }
@@ -92,7 +91,7 @@ public class PersonList {
             person = MyUtil.containName(personMap, name);
             if (PWD.equals(person.getPWD())) {
                 System.out.println(MyUtil.SUDO_LOGIN_SUCCESS);
-                LoginCommand.loginCommand(person);
+                person.thisAct();
             } else {
                 System.out.println(MyUtil.SUDO_PWD_UNMATCHED);
             }

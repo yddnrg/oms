@@ -1,7 +1,7 @@
 
 import java.util.regex.Pattern;
 
-public class Person {
+public abstract class Person {
     protected String name;
     protected char sex;
     protected String phoneNum;
@@ -103,42 +103,23 @@ public class Person {
 
     }
 
-    // 创建一个person，若数据格式错误则返回null
-    public static Person newPerson(String name, String sexString, String phoneNum) {
-
-        Person tmpPerson = new Person();
-        if (checkSex(sexString) && checkNum(phoneNum)// 合法的条件下检查性别与尾号是否匹配
-                && ((sexString.charAt(0) == 'M' && phoneNum.charAt(10) == '0')
-                        || (sexString.charAt(0) == 'F' && phoneNum.charAt(10) == '1'))) {
-            tmpPerson.name = name;
-            tmpPerson.phoneNum = phoneNum;
-            tmpPerson.sex = sexString.charAt(0);
-            return tmpPerson;
-        } else {
-            if (!checkSex(sexString)) {
-                System.out.println("Sex illegal");
-            } else {
-                System.out.println("Phone number illegal");
-            }
-            return null;
-        }
-    }
-
     public static Person newSudoPerson(String name, String sexString, String phoneNum, String type) {
         Person tmpPerson;
         switch (type) {
-        case MyUtil.SUDO_CUSTOMER:
-            tmpPerson = new Customer();
-            break;
-        case MyUtil.SUDO_WAITER:
-            tmpPerson = new Waiter();
-            break;
-        case MyUtil.SUDO_COOK:
-            tmpPerson = new Cook();
-            break;
-        default:
-            tmpPerson = new Person();
-            break;
+            case MyUtil.SUDO_CUSTOMER:
+                tmpPerson = new Customer();
+                break;
+            case MyUtil.SUDO_WAITER:
+                tmpPerson = new Waiter();
+                break;
+            case MyUtil.SUDO_COOK:
+                tmpPerson = new Cook();
+                break;
+            default:
+                tmpPerson = null;
+                System.out.println("progrem error");
+                System.exit(0);
+                break;
         }
         if (!checkSex(sexString)) {
             System.out.println("Sex illegal");
@@ -156,9 +137,9 @@ public class Person {
         return null;
     }
 
-    public boolean checkPID(String str,String type) {
+    public static boolean checkPersonPID(String str, String type) {
         String regex;
-        switch (type){
+        switch (type) {
             case MyUtil.SUDO_CUSTOMER:
                 regex = "(Cu)\\d{5}";
                 break;
@@ -168,21 +149,46 @@ public class Person {
             case MyUtil.SUDO_WAITER:
                 regex = "(Wa)\\d{5}";
                 break;
-            case "ALL":
-                regex = "(Cu|Wa|Bo|Co)\\d{5}";
-                break;
             default:
-                regex = "(Cu|Wa|Bo|Co)\\d{5}";
+                regex = "(Cu|Wa|Co)\\d{5}";
                 break;
         }
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
     }
 
+    public abstract boolean checkThisPID(String str);
+
     public static boolean checkPWD(String str) {
         String regex = "(?=.*([a-zA-Z].*))(?=.*[0-9].*)[\\x21-\\x7E]{8,18}$";
         Pattern pattern = Pattern.compile(regex);
         return pattern.matcher(str).matches();
+    }
+
+    public abstract void thisAct();
+
+    public static void personAct(String[] command, Person person) {
+        switch (command[0]) {
+            case "chgpw":
+                if (MyUtil.checkMainCommand(command, 0)) {
+                    person.changePWD(command[1], command[2]);
+                }
+                break;
+            case "myinfo":
+                if (MyUtil.checkMainCommand(command, 0)) {
+                    person.thisInfo();
+                }
+                break;
+            case "QUIT":
+                if (MyUtil.checkMainCommand(command, 0)) {
+                    System.out.println(MyUtil.BYE);
+                    System.exit(0);
+                }
+                break;
+            default:
+                System.out.println(MyUtil.NO_COMMAND);
+                break;
+        }
     }
 
     public String toString() {

@@ -64,6 +64,7 @@ public class Customer extends Person {
     public void thisAct() {
         // TODO Auto-generated method stub
         boolean over = false;
+        Menu menu = Menu.getInstance();
         String op;// 储存单行
         while (!over) {
             op = MyUtil.in.nextLine();
@@ -76,19 +77,51 @@ public class Customer extends Person {
                     }
                     break;
                 case "rc":
-                    if (MyUtil.checkLoginCommand(this, command, 0)) {
+                    if (MyUtil.checkMainCommand(command, 0)) {
                         this.recharge(command[1]);
                     }
                     break;
                 case "gb":
-                    if (MyUtil.checkLoginCommand(this, command, 0)) {
+                    if (MyUtil.checkMainCommand(command, 0)) {
                         System.out.println("Balance: " + this.getBalance());
                     }
                     break;
                 case "aplVIP":
-                    if (MyUtil.checkLoginCommand(this, command, 0)) {
+                    if (MyUtil.checkMainCommand(command, 0)) {
                         this.toVip();
                     }
+                    break;
+                case "gd":
+                    if (MyUtil.checkMainCommand(command, 1)) {
+                        if (command[1].equals("-id")) {
+                            menu.searchDishByID(command[2]);
+                        } else if (command[1].equals("-key")) {
+                            if (command.length == 3) {
+                                menu.searchDishByKey(command[2]);
+                            } else if (command.length == 5) {
+                                menu.searchDishByKey(command[2], command[3], command[4]);
+                            }
+                        }
+                    }
+                    break;
+                case "pm":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+                        if (command.length == 1) {
+                            menu.printAll();
+                        } else if (command.length == 3) {
+                            menu.printAll(command[1], command[2]);
+                        }
+                    }
+                    break;
+                case "order":
+                    break;
+                case "checkOrder":
+                    break;
+                case "confirm":
+                    break;
+                case "checkLeft":
+                    break;
+                case "checkOut":
                     break;
                 default:
                     Person.personAct(command, this);

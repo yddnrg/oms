@@ -73,6 +73,7 @@ public class MyUtil {
         MyUtil.command_len.put("rc", new Integer[] { 2 });
         MyUtil.command_len.put("gb", new Integer[] { 1 });
         MyUtil.command_len.put("aplVIP", new Integer[] { 1 });
+        MyUtil.command_len.put("order", new Integer[] { 1 });
 
         // 添加指令及其选项
         MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
@@ -133,16 +134,6 @@ public class MyUtil {
         } else {
             return true;
         }
-    }
-
-    public static boolean checkLoginCommand(Person person, String[] command, int place) {
-        for (String op : person_option.get(person.getClass().getName())) {
-            if (op.equals(command[0])) {
-                return checkMainCommand(command, place);
-            }
-        }
-        System.out.println(MyUtil.NO_COMMAND);
-        return false;
     }
 
     // 检查字符串是否为int

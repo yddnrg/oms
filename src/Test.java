@@ -1,9 +1,8 @@
-
 public class Test {
 
     public static void main(String[] args) {
-        Menu menu = new Menu();
-        PersonList personList = new PersonList();
+        Menu menu = Menu.getInstance();
+        PersonList personList = PersonList.getInstance();
 
         boolean over = false;
         String op;// 储存单行

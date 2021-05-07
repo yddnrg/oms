@@ -6,11 +6,18 @@ import java.util.List;
 
 public class Menu {
 
-    private HashMap<String, Dish> idmenu = new HashMap<String, Dish>();
+    private static Menu instance;
 
-    Menu() {
-
+    private Menu() {
     }
+
+    public static Menu getInstance() {
+        if (instance == null)
+            instance = new Menu();
+        return instance;
+    }
+
+    private HashMap<String, Dish> idmenu = new HashMap<String, Dish>();
 
     public HashMap<String, Dish> getIdmenu() {
         return idmenu;
@@ -51,34 +58,34 @@ public class Menu {
 
         if (dish != null) {
             switch (option) {
-            case "-n":
-                if (!Dish.checkName(str)) {
-                    System.out.println("New name input illegal");
-                } else if (!MyUtil.checkRepeatName(idmenu, str)) {
-                    System.out.println("New name repeated");
-                } else {
-                    dish.setName(str);
-                    System.out.println("Update dish's name success");
-                }
-                break;
-            case "-t":
-                if (!Dish.checkTot(str)) {
-                    System.out.println("Change dish's total illegal");
-                } else {
-                    dish.setTot(Integer.parseInt(str));
-                    System.out.println("Update dish's total success");
-                }
-                break;
-            case "-p":
-                if (!Dish.checkPrice(str)) {
-                    System.out.println("Change dish's price illegal");
-                } else {
-                    dish.setPrice(Double.parseDouble(str));
-                    System.out.println("Update dish's price success");
-                }
-                break;
-            default:
-                break;
+                case "-n":
+                    if (!Dish.checkName(str)) {
+                        System.out.println("New name input illegal");
+                    } else if (!MyUtil.checkRepeatName(idmenu, str)) {
+                        System.out.println("New name repeated");
+                    } else {
+                        dish.setName(str);
+                        System.out.println("Update dish's name success");
+                    }
+                    break;
+                case "-t":
+                    if (!Dish.checkTot(str)) {
+                        System.out.println("Change dish's total illegal");
+                    } else {
+                        dish.setTot(Integer.parseInt(str));
+                        System.out.println("Update dish's total success");
+                    }
+                    break;
+                case "-p":
+                    if (!Dish.checkPrice(str)) {
+                        System.out.println("Change dish's price illegal");
+                    } else {
+                        dish.setPrice(Double.parseDouble(str));
+                        System.out.println("Update dish's price success");
+                    }
+                    break;
+                default:
+                    break;
             }
         }
     }

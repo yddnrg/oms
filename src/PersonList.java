@@ -5,6 +5,16 @@ import java.util.HashMap;
 import java.util.List;
 
 public class PersonList {
+    private static PersonList instance;
+    private PersonList() {
+    }
+
+    public static PersonList getInstance() {
+        if (instance == null)
+            instance = new PersonList();
+        return instance;
+    }
+
     private HashMap<String, Person> personMap = new HashMap<String, Person>();
 
     public HashMap<String, Person> getPersonMap() {

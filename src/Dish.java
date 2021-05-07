@@ -1,10 +1,13 @@
 import java.util.regex.Pattern;
-
+import java.util.List;
+import java.util.ArrayList;
 public class Dish {
     private String name;
     private String DID;
     private double price;
     private int tot;
+    private double time;
+    private List<String> cookList=new ArrayList<String>();
 
     Dish() {
 

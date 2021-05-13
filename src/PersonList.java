@@ -6,6 +6,7 @@ import java.util.List;
 
 public class PersonList {
     private static PersonList instance;
+
     private PersonList() {
     }
 
@@ -106,6 +107,22 @@ public class PersonList {
                 System.out.println(MyUtil.SUDO_PWD_UNMATCHED);
             }
         }
+    }
+
+    public Waiter getWaiter() {
+        Waiter ans = null;
+        Waiter person;
+        for (String PID : this.personMap.keySet()) {
+            if (personMap.get(PID) instanceof Waiter) {
+                person = (Waiter) personMap.get(PID);
+                if (ans == null || (person.getOrderList().size() < ans.getOrderList().size())
+                        || ((person.getOrderList().size() == ans.getOrderList().size())
+                                && person.getPID().compareTo(ans.getPID()) < 0)) {
+                                    ans=person;
+                }
+            }
+        }
+        return ans;
     }
 
 }

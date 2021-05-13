@@ -1,10 +1,8 @@
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.regex.Pattern;
 
-public class Cook extends Person{
-    private List<Dish> finishedDishList=new ArrayList<Dish>();
-
+public class Cook extends Person {
     @Override
     public String toString() {
         return String.format("PID:%s,Name:%s,Sex:%c,Phone:%s,PWD:%s", PID, name, sex, phoneNum, PWD);
@@ -31,6 +29,13 @@ public class Cook extends Person{
                     if (MyUtil.checkMainCommand(command, 0)) {
                         System.out.println(MyUtil.LOGIN_LOGOUT);
                         over = true;
+                    }
+                    break;
+                case "cook":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+                        Order order = Kitchen.getInstance().getOrderList().get(0);
+                        System.out.println("Finish order:" + order.getOrderId());
+                        Kitchen.getInstance().getOrderList().remove(0);
                     }
                     break;
                 default:

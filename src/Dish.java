@@ -1,13 +1,10 @@
 import java.util.regex.Pattern;
-import java.util.List;
-import java.util.ArrayList;
-public class Dish {
+
+public class Dish implements Cloneable {
     private String name;
     private String DID;
     private double price;
     private int tot;
-    private double time;
-    private List<String> cookList=new ArrayList<String>();
 
     Dish() {
 
@@ -90,4 +87,11 @@ public class Dish {
     public String toString() {
         return String.format("DID:%s,DISH:%s,PRICE:%.1f,TOTAL:%d", this.DID, this.name, this.price, this.tot);
     }
+    public String toStringForCustomer() {
+        return String.format("DID:%s,DISH:%s,PRICE:%.1f,NUM:%d", this.DID, this.name, this.price, this.tot);
+    }
+    @Override
+    protected Object clone() throws CloneNotSupportedException {
+		return super.clone();
+	}
 }

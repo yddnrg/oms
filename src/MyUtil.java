@@ -50,7 +50,6 @@ public class MyUtil {
     // 初始化指令与数量选项对应关系
     public static void init() {
         // 添加指令及其可能的参数数量
-        MyUtil.command_len.put("np", new Integer[] { 4 });
         MyUtil.command_len.put("QUIT", new Integer[] { 1 });
         MyUtil.command_len.put("nd", new Integer[] { 5 });
         MyUtil.command_len.put("udd", new Integer[] { 4 });
@@ -74,11 +73,24 @@ public class MyUtil {
         MyUtil.command_len.put("gb", new Integer[] { 1 });
         MyUtil.command_len.put("aplVIP", new Integer[] { 1 });
         MyUtil.command_len.put("order", new Integer[] { 1 });
+        MyUtil.command_len.put("co", new Integer[] { 1 });
+        MyUtil.command_len.put("confirm", new Integer[] { 1 });
+        MyUtil.command_len.put("add", new Integer[] { 4 });
+        MyUtil.command_len.put("finish", new Integer[] { 1 });
+        MyUtil.command_len.put("gl", new Integer[] { 1 });
+        MyUtil.command_len.put("mo", new Integer[] { 1 });
+        MyUtil.command_len.put("sr", new Integer[] { 2 });
+        MyUtil.command_len.put("rw", new Integer[] { 3 });
+
+
+
 
         // 添加指令及其选项
         MyUtil.command_option.put("gd", new String[] { "-id", "-key" });
         MyUtil.command_option.put("udd", new String[] { "-n", "-t", "-p" });
         MyUtil.command_option.put("login", new String[] { "-n", "-i" });
+        MyUtil.command_option.put("add", new String[] { "-n", "-i" });
+
 
         //
         MyUtil.person_option.put(SUDO_CUSTOMER, new String[] { "rc", "gb", "aplVIP" });

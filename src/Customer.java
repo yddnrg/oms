@@ -1,13 +1,15 @@
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 import java.util.regex.Pattern;
 
 public class Customer extends Person {
     private boolean isVIP;
     private double balance;
-    private boolean isDining;
-    private List<Dish> orderList = new ArrayList<Dish>();
-    private List<Dish> noServeList = new ArrayList<Dish>();
+    private int orderCount = 0;
+    Order nowOrder = null;
+    private List<Order> orderList = new ArrayList<Order>();
 
     public void setBalance(double balance) {
         this.balance = balance;
@@ -114,19 +116,137 @@ public class Customer extends Person {
                     }
                     break;
                 case "order":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+                        this.orderCommand();
+                    }
                     break;
-                case "checkOrder":
+                case "co":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+                        this.checkOrder();
+                    }
                     break;
                 case "confirm":
-                    break;
-                case "checkLeft":
-                    break;
-                case "checkOut":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+
+                    }
                     break;
                 default:
                     Person.personAct(command, this);
                     break;
             }
+        }
+    }
+
+    public void orderCommand() {
+        boolean over = false;
+        this.nowOrder = getUnconfirmedOrder(this.orderList);
+        String op;// 储存单行
+        while (!over) {
+            op = MyUtil.in.nextLine();
+            String[] command = op.split("\\s+");// 将一行字符串分割为指令+多个参数
+            switch (command[0]) {
+                case "add":
+                    if (MyUtil.checkMainCommand(command, 1)) {
+                        addOrder(nowOrder, command[1], command[2], Integer.parseInt(command[3]));
+                    }
+                    break;
+                case "finish":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+                        if (!nowOrder.getDishList().isEmpty()) {
+                            orderList.add(nowOrder);
+                            over = true;
+                        } else {
+                            System.out.println("Please select at least one dish to your order");
+                            continue;
+                        }
+                    }
+                    break;
+                default:
+                    System.out.println(MyUtil.NO_COMMAND);
+                    break;
+            }
+        }
+    }
+
+    public Order getUnconfirmedOrder(List<Order> orderList) {
+        for (Order order : orderList) {
+            if (!order.getConfirmed()) {
+                return order;
+            }
+        }
+        return new Order(this.getPID(),this.PID + "_" + (++this.orderCount));
+    }
+
+    public void addOrder(Order order, String option, String key, int m) {
+        Dish dish = null;
+        if (option.equals("-i")) {
+            dish = Menu.getInstance().searchDishByID(key);
+        }
+        if (option.equals("-n")) {
+            dish = Menu.getInstance().searchDishByName(key);
+        }
+        if (dish != null) {
+            if (dish.getTot() == 0) {
+                System.out.println("Dish selected is sold out");
+            } else if (dish.getTot() < m) {
+                System.out.println("Dish is out of stock");
+            } else {
+
+                for (Dish existDish : nowOrder.getDishList()) {
+                    if (existDish.getDID().equals(dish.getDID())) {
+                        existDish.setTot(existDish.getTot() + m);
+                        return;
+                    }
+                }
+
+                Dish dishClone = null;
+                try {
+                    dishClone = (Dish) dish.clone();
+                    dishClone.setTot(m);
+                } catch (CloneNotSupportedException e) {
+                    // TODO Auto-generated catch block
+                    e.printStackTrace();
+                }
+                dish.setTot(dish.getTot() - m);
+                order.getDishList().add(dishClone);
+            }
+        } else {
+            System.out.println("Dish selected not exist");
+        }
+    }
+
+    public void checkOrder() {
+
+        if (nowOrder == null) {
+            System.out.println("No order");
+        } else {
+            List<Dish> dishList = nowOrder.getDishList();
+            double totPrice = 0;
+            if (dishList.isEmpty()) {
+                System.out.println("No order");
+            } else {
+                Comparator cmp = new DishComparator();
+                Collections.sort(dishList, cmp);
+                for (Dish dish : dishList) {
+                    System.out.println(dish.toStringForCustomer());
+                    totPrice += dish.getTot() * dish.getPrice();
+                }
+                System.out.println("|");
+                System.out.println("SUM" + totPrice);
+            }
+        }
+    }
+
+    public void confirmOrder() {
+        if (nowOrder == null) {
+            System.out.println("No order can be confirmed");
+        } else {
+            Waiter waiter=PersonList.getInstance().getWaiter();
+            waiter.getOrderList().add(nowOrder);
+            nowOrder.setWaiterId(waiter.getPID());
+            nowOrder.setConfirmed(true);
+            nowOrder=null;
+            
         }
     }
 }

@@ -117,6 +117,15 @@ public class Menu {
         return found;
     }
 
+    public Dish searchDishByName(String name){
+        for (String id : idmenu.keySet()) {
+            if(idmenu.get(id).getName().equals(name)){
+                return idmenu.get(id);
+            }
+        }
+        return null;
+    }
+
     public void printAll() {
         List<Dish> all = new ArrayList<Dish>();
         for (String DishID : idmenu.keySet()) {

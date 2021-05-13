@@ -1,9 +1,13 @@
-import java.util.ArrayList;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.regex.Pattern;
 
 public class Waiter extends Person {
-    private List<Customer> customerList = new ArrayList<Customer>();
+    private List<Order> orderList = new LinkedList<Order>();
+
+    public List<Order> getOrderList() {
+        return orderList;
+    }
 
     @Override
     public String toString() {
@@ -33,10 +37,51 @@ public class Waiter extends Person {
                         over = true;
                     }
                     break;
+                case "gl":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+                        printOrderList();
+                    }
+                    break;
+                case "mo":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+                        manageOrder();
+                    }
+                    break;
+                case "sr":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+
+                    }
+                    break;
+                case "rw":
+                    if (MyUtil.checkMainCommand(command, 0)) {
+
+                    }
+                    break;
                 default:
                     Person.personAct(command, this);
                     break;
             }
+        }
+    }
+
+    public void printOrderList() {
+        if (orderList.isEmpty()) {
+            System.out.println("No serving order");
+        } else {
+            for (Order order : orderList) {
+                System.out.println(order.toString());
+            }
+        }
+    }
+
+    public void manageOrder() {
+        if (orderList.isEmpty()) {
+            System.out.println("No serving order");
+        } else {
+            Order order = orderList.get(0);
+            Kitchen.getInstance().getOrderList().add(order);
+            orderList.remove(0);
+            System.out.println("Manage order success");
         }
     }
 }

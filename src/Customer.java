@@ -5,11 +5,15 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class Customer extends Person {
-    private boolean isVIP;
+    private boolean isVIP = false;
     private double balance;
     private int orderCount = 0;
     Order nowOrder = null;
     private List<Order> orderList = new ArrayList<Order>();
+
+    public boolean getVIP() {
+        return this.isVIP;
+    }
 
     public void setBalance(double balance) {
         this.balance = balance;
@@ -127,7 +131,7 @@ public class Customer extends Person {
                     break;
                 case "confirm":
                     if (MyUtil.checkMainCommand(command, 0)) {
-
+                        confirmOrder();
                     }
                     break;
                 default:
@@ -174,7 +178,7 @@ public class Customer extends Person {
                 return order;
             }
         }
-        return new Order(this.getPID(),this.PID + "_" + (++this.orderCount));
+        return new Order(this.getPID(), this.PID + "_" + (++this.orderCount));
     }
 
     public void addOrder(Order order, String option, String key, int m) {
@@ -241,12 +245,13 @@ public class Customer extends Person {
         if (nowOrder == null) {
             System.out.println("No order can be confirmed");
         } else {
-            Waiter waiter=PersonList.getInstance().getWaiter();
+            Waiter waiter = PersonList.getInstance().getWaiter();
             waiter.getOrderList().add(nowOrder);
             nowOrder.setWaiterId(waiter.getPID());
             nowOrder.setConfirmed(true);
-            nowOrder=null;
-            
+            OrderMap.getInstance().getOrderMap().put(nowOrder.getOrderId(), nowOrder);
+            nowOrder = null;
+
         }
     }
 }

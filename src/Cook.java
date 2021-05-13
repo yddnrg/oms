@@ -35,6 +35,7 @@ public class Cook extends Person {
                     if (MyUtil.checkMainCommand(command, 0)) {
                         Order order = Kitchen.getInstance().getOrderList().get(0);
                         System.out.println("Finish order:" + order.getOrderId());
+                        Kitchen.getInstance().getOverOrderList().add(order);
                         Kitchen.getInstance().getOrderList().remove(0);
                     }
                     break;

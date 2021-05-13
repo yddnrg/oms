@@ -1,9 +1,12 @@
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.regex.Pattern;
 
 public class Waiter extends Person {
     private List<Order> orderList = new LinkedList<Order>();
+    private Map<String, Order> orderMap = OrderMap.getInstance().getOrderMap();
+    private Kitchen kitchen = Kitchen.getInstance();
 
     public List<Order> getOrderList() {
         return orderList;
@@ -49,12 +52,12 @@ public class Waiter extends Person {
                     break;
                 case "sr":
                     if (MyUtil.checkMainCommand(command, 0)) {
-
+                        ServiceAndPay(command[1]);
                     }
                     break;
                 case "rw":
                     if (MyUtil.checkMainCommand(command, 0)) {
-
+                        
                     }
                     break;
                 default:
@@ -69,7 +72,7 @@ public class Waiter extends Person {
             System.out.println("No serving order");
         } else {
             for (Order order : orderList) {
-                System.out.println(order.toString());
+                System.out.println(order.toStringForPrint());
             }
         }
     }
@@ -79,9 +82,37 @@ public class Waiter extends Person {
             System.out.println("No serving order");
         } else {
             Order order = orderList.get(0);
-            Kitchen.getInstance().getOrderList().add(order);
+            kitchen.getOrderList().add(order);
+            order.setDelivered(true);
             orderList.remove(0);
             System.out.println("Manage order success");
+        }
+    }
+
+    public void ServiceAndPay(String OID) {
+        Order order = orderMap.get(OID);
+        if (!orderList.contains(order)) {
+            System.out.println("Order serve illegal");
+        } else if (!kitchen.getOverOrderList().contains(order)) {
+            System.out.println("Order not cooked");
+        } else if (order.getPaid()) {
+            System.out.println("Order already checkout");
+        } else {
+            double totPrice = 0;
+            Customer customer = (Customer) PersonList.getInstance().getPersonMap().get(order.getCustomerId());
+            for (Dish dish : order.getDishList()) {
+                totPrice += dish.getTot() * dish.getPrice();
+            }
+            if (customer.getVIP()) {
+                totPrice *= 0.8;
+            }
+
+            if (customer.getBalance() < totPrice) {
+                System.out.println("Insufficient balance");
+            } else {
+                System.out.println(order.toStringForPay() + ",TOTAL:" + totPrice + ",BALANCE:" + customer.getBalance());
+                order.setPaid(true);
+            }
         }
     }
 }

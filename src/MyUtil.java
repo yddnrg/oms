@@ -81,6 +81,7 @@ public class MyUtil {
         MyUtil.command_len.put("mo", new Integer[] { 1 });
         MyUtil.command_len.put("sr", new Integer[] { 2 });
         MyUtil.command_len.put("rw", new Integer[] { 3 });
+        MyUtil.command_len.put("cook", new Integer[] { 1 });
 
 
 
@@ -90,13 +91,6 @@ public class MyUtil {
         MyUtil.command_option.put("udd", new String[] { "-n", "-t", "-p" });
         MyUtil.command_option.put("login", new String[] { "-n", "-i" });
         MyUtil.command_option.put("add", new String[] { "-n", "-i" });
-
-
-        //
-        MyUtil.person_option.put(SUDO_CUSTOMER, new String[] { "rc", "gb", "aplVIP" });
-        MyUtil.person_option.put(SUDO_WAITER, new String[] {});
-        MyUtil.person_option.put(SUDO_COOK, new String[] {});
-
     }
 
     // 输入当前行，判断参数数量是否合理，合理则返回true否则返回false
@@ -124,6 +118,7 @@ public class MyUtil {
         return false;
     }
 
+    //检查主界面指令是否存在，并判断其参数是否合理
     public static boolean checkMainCommand(String[] command, int place) {
         if (!MyUtil.checkCommandOption(command, place)) {
             System.out.println(MyUtil.NO_COMMAND);
@@ -135,7 +130,7 @@ public class MyUtil {
             return true;
         }
     }
-
+    //检查SUDO指令是否存在，并判断其参数是否合理
     public static boolean checkSudoCommand(String[] command, int place) {
         if (!MyUtil.checkCommandOption(command, place)) {
             System.out.println(MyUtil.SUDO_NO_COMMAND);
@@ -190,6 +185,7 @@ public class MyUtil {
         }
     }
 
+    // 输入已排序的PersonList及输出范围，进行输出
     public static void printComparedPersonList(List<Person> personList, int left, int right) {
         for (int i = left; i < right; i++) {
             System.out.println((i + 1) + "." + personList.get(i).toString());
@@ -219,6 +215,7 @@ public class MyUtil {
         return found;
     }
 
+    //判断所有人员中是否有名为name的person，有则返回该person，没有返回null
     public static Person containName(HashMap<String, Person> personMap, String name) {
         for (String PID : personMap.keySet()) {
             if (personMap.get(PID).getName().equals(name)) {
@@ -227,7 +224,7 @@ public class MyUtil {
         }
         return null;
     }
-
+    //判断所有人员中是否有手机号为phone的person，有则返回该person，没有返回null
     public static Person containPhone(HashMap<String, Person> personMap, String phone) {
         for (String PID : personMap.keySet()) {
             if (personMap.get(PID).getPhoneNum().equals(phone)) {

@@ -5,11 +5,16 @@ import java.util.regex.Pattern;
 
 public class Waiter extends Person {
     private List<Order> orderList = new LinkedList<Order>();
+    private List<Order> overOrderList = new LinkedList<Order>();
     private Map<String, Order> orderMap = OrderMap.getInstance().getOrderMap();
     private Kitchen kitchen = Kitchen.getInstance();
 
     public List<Order> getOrderList() {
         return orderList;
+    }
+
+    public List<Order> getOverOrderList() {
+        return overOrderList;
     }
 
     @Override
@@ -52,12 +57,12 @@ public class Waiter extends Person {
                     break;
                 case "sr":
                     if (MyUtil.checkMainCommand(command, 0)) {
-                        ServiceAndPay(command[1]);
+                        ServicePay(command[1]);
                     }
                     break;
                 case "rw":
                     if (MyUtil.checkMainCommand(command, 0)) {
-                        
+                        ServiceRecharge(command[1], command[2]);
                     }
                     break;
                 default:
@@ -71,8 +76,9 @@ public class Waiter extends Person {
         if (orderList.isEmpty()) {
             System.out.println("No serving order");
         } else {
+            int i = 0;
             for (Order order : orderList) {
-                System.out.println(order.toStringForPrint());
+                System.out.println(++i + ". " + order.toStringForPrint());
             }
         }
     }
@@ -84,20 +90,31 @@ public class Waiter extends Person {
             Order order = orderList.get(0);
             kitchen.getOrderList().add(order);
             order.setDelivered(true);
+            overOrderList.add(order);
             orderList.remove(0);
             System.out.println("Manage order success");
         }
     }
 
-    public void ServiceAndPay(String OID) {
+    private boolean ServiceCheck(String OID) {
         Order order = orderMap.get(OID);
-        if (!orderList.contains(order)) {
+        if (order == null || (!orderList.contains(order) && !overOrderList.contains(order))) {
             System.out.println("Order serve illegal");
+            return false;
         } else if (!kitchen.getOverOrderList().contains(order)) {
             System.out.println("Order not cooked");
+            return false;
         } else if (order.getPaid()) {
             System.out.println("Order already checkout");
+            return false;
         } else {
+            return true;
+        }
+    }
+
+    public void ServicePay(String OID) {
+        if (ServiceCheck(OID)) {
+            Order order = orderMap.get(OID);
             double totPrice = 0;
             Customer customer = (Customer) PersonList.getInstance().getPersonMap().get(order.getCustomerId());
             for (Dish dish : order.getDishList()) {
@@ -110,9 +127,25 @@ public class Waiter extends Person {
             if (customer.getBalance() < totPrice) {
                 System.out.println("Insufficient balance");
             } else {
-                System.out.println(order.toStringForPay() + ",TOTAL:" + totPrice + ",BALANCE:" + customer.getBalance());
-                order.setPaid(true);
+                customer.setBalance(customer.getBalance() - totPrice);
+                System.out.println(order.toStringForPay() + ",TOTAL:" + String.format("%.1f", totPrice) + ",BALANCE:"
+                        + String.format("%.1f", customer.getBalance()));
+                if(customer.getBalance()<200){
+                    customer.setVIP(false);
+                }
+                overOrderList.remove(order);
             }
         }
+    }
+
+    public void ServiceRecharge(String CID, String money) {
+        Customer customer = (Customer) PersonList.getInstance().getPersonMap().get(CID);
+        if (customer != null) {
+            customer.recharge(money);
+            if (customer.getBalance() >= 200) {
+                customer.setVIP(true);
+            }
+        }
+
     }
 }

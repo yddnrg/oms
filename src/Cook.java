@@ -32,13 +32,17 @@ public class Cook extends Person {
                     }
                     break;
                 case "cook":
-                    if (MyUtil.checkMainCommand(command, 0)) {
+                    if (MyUtil.checkMainCommand(command, 0) && !Kitchen.getInstance().getOrderList().isEmpty()) {
+                        // 按送达顺序取菜（队列）
                         Order order = Kitchen.getInstance().getOrderList().get(0);
                         System.out.println("Finish order:" + order.getOrderId());
                         Kitchen.getInstance().getOverOrderList().add(order);
                         Kitchen.getInstance().getOrderList().remove(0);
+
                     }
                     break;
+
+                // 不是该人员特殊act，判断是否是通用act
                 default:
                     Person.personAct(command, this);
                     break;

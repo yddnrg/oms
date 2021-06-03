@@ -117,13 +117,21 @@ public class Menu {
         return found;
     }
 
-    public Dish searchDishByName(String name){
+    public Dish getDishByName(String name) {
         for (String id : idmenu.keySet()) {
-            if(idmenu.get(id).getName().equals(name)){
+            if (idmenu.get(id).getName().equals(name)) {
                 return idmenu.get(id);
             }
         }
         return null;
+    }
+
+    public Dish getDishByID(String ID) {
+        if (!idmenu.containsKey(ID)) {
+            return null;
+        } else {
+            return idmenu.get(ID);
+        }
     }
 
     public void printAll() {
@@ -157,7 +165,7 @@ public class Menu {
 
     // 按页输出list
     public static void printForDishByPage(List<Dish> dishList, boolean all, String nStr, String mStr) {
-        int tot_page = 0, last_page = 0, now_left = 0, now_right = 0, now_page = 0;
+        int tot_page = 0, last_page = 0, now_page = 0;
         if (dishList.isEmpty()) {
             System.out.println(all ? MyUtil.INNER_PAGE_EMPTY : MyUtil.NO_DISH);
             return;
@@ -177,6 +185,7 @@ public class Menu {
             }
             now_page = n;
             MyUtil.printPageDishList(dishList, now_page, last_page, tot_page, m);
+            // 进入内嵌指令模式
             InnerCommand.innerCommand(dishList, now_page, last_page, tot_page, m);
         }
     }

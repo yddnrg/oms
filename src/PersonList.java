@@ -64,6 +64,7 @@ public class PersonList {
 
     }
 
+    //排序并输出
     public void printPersonList(List<Person> personList, boolean all) {
         if (personList.isEmpty()) {
             System.out.println(all ? MyUtil.SUDO_EMPTY : "no output");
@@ -109,16 +110,19 @@ public class PersonList {
         }
     }
 
+    //找出当前最空闲且编号最小的服务员
     public Waiter getWaiter() {
         Waiter ans = null;
         Waiter person;
         for (String PID : this.personMap.keySet()) {
             if (personMap.get(PID) instanceof Waiter) {
                 person = (Waiter) personMap.get(PID);
-                if (ans == null || (person.getOrderList().size() < ans.getOrderList().size())
-                        || ((person.getOrderList().size() == ans.getOrderList().size())
-                                && person.getPID().compareTo(ans.getPID()) < 0)) {
-                                    ans=person;
+                if (ans == null
+                        || (person.getOrderList().size() + person.getOverOrderList().size() < ans.getOrderList().size()
+                                + ans.getOverOrderList().size())
+                        || ((person.getOrderList().size() + person.getOverOrderList().size() == ans.getOrderList().size()
+                                + ans.getOverOrderList().size()) && person.getPID().compareTo(ans.getPID()) < 0)) {
+                    ans = person;
                 }
             }
         }

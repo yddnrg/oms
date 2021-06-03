@@ -5,14 +5,18 @@ import java.util.List;
 import java.util.regex.Pattern;
 
 public class Customer extends Person {
-    private boolean isVIP = false;
-    private double balance;
-    private int orderCount = 0;
-    Order nowOrder = null;
+    private boolean isVIP = false; // 是否是会员
+    private double balance; // 余额
+    private int orderCount = 0; // 订单编号
+    Order nowOrder = null; // 当前未confirm订单
     private List<Order> orderList = new ArrayList<Order>();
 
     public boolean getVIP() {
         return this.isVIP;
+    }
+
+    public void setVIP(boolean isVIP) {
+        this.isVIP = isVIP;
     }
 
     public void setBalance(double balance) {
@@ -134,6 +138,7 @@ public class Customer extends Person {
                         confirmOrder();
                     }
                     break;
+                // 不是该人员特殊act，判断是否是通用act
                 default:
                     Person.personAct(command, this);
                     break;
@@ -184,10 +189,10 @@ public class Customer extends Person {
     public void addOrder(Order order, String option, String key, int m) {
         Dish dish = null;
         if (option.equals("-i")) {
-            dish = Menu.getInstance().searchDishByID(key);
+            dish = Menu.getInstance().getDishByID(key);
         }
         if (option.equals("-n")) {
-            dish = Menu.getInstance().searchDishByName(key);
+            dish = Menu.getInstance().getDishByName(key);
         }
         if (dish != null) {
             if (dish.getTot() == 0) {
@@ -199,6 +204,7 @@ public class Customer extends Person {
                 for (Dish existDish : nowOrder.getDishList()) {
                     if (existDish.getDID().equals(dish.getDID())) {
                         existDish.setTot(existDish.getTot() + m);
+                        dish.setTot(dish.getTot() - m);
                         return;
                     }
                 }
@@ -231,12 +237,13 @@ public class Customer extends Person {
             } else {
                 Comparator cmp = new DishComparator();
                 Collections.sort(dishList, cmp);
+                int i = 0;
                 for (Dish dish : dishList) {
-                    System.out.println(dish.toStringForCustomer());
+                    System.out.println(++i + "." + dish.toStringForCustomer());
                     totPrice += dish.getTot() * dish.getPrice();
                 }
                 System.out.println("|");
-                System.out.println("SUM" + totPrice);
+                System.out.println("SUM:" + String.format("%.1f", totPrice));
             }
         }
     }
@@ -245,13 +252,15 @@ public class Customer extends Person {
         if (nowOrder == null) {
             System.out.println("No order can be confirmed");
         } else {
+            // 交给符合条件的waiter
             Waiter waiter = PersonList.getInstance().getWaiter();
             waiter.getOrderList().add(nowOrder);
             nowOrder.setWaiterId(waiter.getPID());
             nowOrder.setConfirmed(true);
             OrderMap.getInstance().getOrderMap().put(nowOrder.getOrderId(), nowOrder);
             nowOrder = null;
-
+            System.out.println("Order Confirmed");
         }
     }
+
 }

@@ -71,7 +71,7 @@ public class Order {
     public String toStringForPay() {
         StringBuffer ans = new StringBuffer("OID:" + this.orderId + ",DISH:[");
         for (Dish dish : dishList) {
-            ans.append(dish.getName() + " " + dish.getPrice() + ",");
+            ans.append(dish.getName() + " " + String.format("%.1f", dish.getPrice() * dish.getTot()) + ",");
         }
         ans.replace(ans.length() - 1, ans.length(), "]");
         return ans.toString();

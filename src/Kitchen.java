@@ -2,6 +2,7 @@ import java.util.LinkedList;
 import java.util.List;
 
 public class Kitchen {
+    // 假设只有一个厨房，单例模式
     private static Kitchen instance;
 
     private Kitchen() {

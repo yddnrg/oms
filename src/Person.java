@@ -164,8 +164,10 @@ public abstract class Person {
         return pattern.matcher(str).matches();
     }
 
+    // 不同身份的person能进行的活动
     public abstract void thisAct();
 
+    // 所有person共有的活动
     public static void personAct(String[] command, Person person) {
         switch (command[0]) {
             case "chgpw":
